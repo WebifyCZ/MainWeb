@@ -24,14 +24,14 @@ function newId() {
 }
 
 const PROJECTS = [
-  { title: "Krok ven", category: "E-shop", summary: "Firemní web propojený s e-shopem na platformě Shoptet a vlastní administrací.",
+  { title: "Krok ven", slug: "krok-ven", category: "E-shop", summary: "Firemní web propojený s e-shopem na platformě Shoptet a vlastní administrací.",
     url: "https://krok-ven.cz/", links: [{ label: "Otevřít e-shop", url: "https://821001.myshoptet.com/" }] },
-  { title: "Štěpánek autoservis", category: "Firemní web", summary: "Web karosářství, autoservisu a pneuservisu s galerií zakázek před/po a poptávkovým formulářem.",
+  { title: "Štěpánek autoservis", slug: "stepanek-autoservis", category: "Firemní web", summary: "Web karosářství, autoservisu a pneuservisu s galerií zakázek před/po a poptávkovým formulářem.",
     url: "https://karosarstvistepanekpneuservis.cz/" },
-  { title: "MeLoan Credit", category: "Firemní web", summary: "Web finanční společnosti s vlastní administrací.", url: "https://www.meloancredit.cz/" },
-  { title: "VextroBau", category: "Firemní web", summary: "Web servisní firmy ve třech jazycích (čeština, němčina a angličtina).", url: "https://vextrobau.cz/" },
-  { title: "Fotbalové vybavení", category: "E-shop", summary: "E-shop s fotbalovým vybavením, produktovým katalogem a online objednávkami.", url: "https://www.fotbalovey.shop/" },
-  { title: "AH terapie", category: "Firemní web", summary: "Prezentační web terapeutických služeb s přehledem služeb a kontaktem.", url: "https://www.ahterapie.cz/" },
+  { title: "MeLoan Credit", slug: "meloan-credit", category: "Firemní web", summary: "Web finanční společnosti s vlastní administrací.", url: "https://www.meloancredit.cz/" },
+  { title: "VextroBau", slug: "vextrobau", category: "Firemní web", summary: "Web servisní firmy ve třech jazycích (čeština, němčina a angličtina).", url: "https://vextrobau.cz/" },
+  { title: "Fotbalové vybavení", slug: "fotbalove-vybaveni", category: "E-shop", summary: "E-shop s fotbalovým vybavením, produktovým katalogem a online objednávkami.", url: "https://www.fotbalovey.shop/" },
+  { title: "AH terapie", slug: "ah-terapie", category: "Firemní web", summary: "Prezentační web terapeutických služeb s přehledem služeb a kontaktem.", url: "https://www.ahterapie.cz/" },
 ];
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -100,56 +100,87 @@ function renderFilters() {
   });
 }
 
-const previewSrc = (p) => p.img || `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=1200&h=750`;
+// Náhledy leží v img/projekty/<slug>.jpg na stejné doméně, takže nevyžadují souhlas s cookies.
+// Dokud snímek chybí (nebo se nenačte), zůstane vidět názvová karta projektu.
+function watchImage(img) {
+  const shot = img.closest(".shot");
+  img.addEventListener("load", () => shot.classList.add("loaded"));
+  img.addEventListener("error", () => img.remove());
+  if (img.complete) { img.naturalWidth ? shot.classList.add("loaded") : img.remove(); }
+}
 const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 
 function renderCards() {
   cardsEl.innerHTML = "";
-  PROJECTS.forEach((p) => {
+  let n = 0;
+  PROJECTS.forEach((p, i) => {
     if (activeCategory !== "Vše" && p.category !== activeCategory) return;
+    n += 1;
     const li = document.createElement("li");
     li.innerHTML = `
       <a class="shot" target="_blank" rel="noopener">
-        <span class="bar"><i></i><i></i><i></i><em></em></span>
-        <span class="view"><img class="ph" src="mark-on-dark.png" alt="" width="160" height="108"></span>
+        <span class="poster"><small></small></span>
+        <img width="1440" height="900" loading="lazy" decoding="async" alt="">
       </a>
       <div class="info">
-        <p class="cat"></p>
+        <p class="meta"><span class="no"></span><span class="cat"></span></p>
         <h3></h3>
         <p class="sum"></p>
-        <p class="links"><a class="text-link visit" target="_blank" rel="noopener">Otevřít web ↗</a></p>
+        <p class="links"><a class="visit" target="_blank" rel="noopener">Otevřít web ↗</a></p>
       </div>`;
     const shot = $(".shot", li);
     shot.href = p.url;
     shot.setAttribute("aria-label", "Otevřít web " + p.title);
-    $(".bar em", li).textContent = hostOf(p.url);
-    if (externalAllowed) {
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.width = 1200;
-      img.height = 750;
-      img.alt = "Náhled webu " + p.title;
-      img.addEventListener("load", () => shot.classList.add("loaded"));
-      img.src = previewSrc(p);
-      if (img.complete && img.naturalWidth) shot.classList.add("loaded");
-      $(".view", li).append(img);
-    }
+    $(".poster small", li).textContent = hostOf(p.url);
+    const img = $("img", li);
+    img.alt = "Náhled webu " + p.title;
+    img.src = `img/projekty/${p.slug}.jpg`;
+    watchImage(img);
+    $(".no", li).textContent = String(i + 1).padStart(2, "0");
     $(".cat", li).textContent = p.category;
     $("h3", li).textContent = p.title;
     $(".sum", li).textContent = p.summary;
     $(".visit", li).href = p.url;
     (p.links || []).forEach((l) => {
       const a = document.createElement("a");
-      a.className = "text-link";
       a.href = l.url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = l.label + " ↗";
       $(".links", li).append(a);
     });
     cardsEl.append(li);
   });
-  reveal($$("li", cardsEl));
 }
+
+// Demo responzivity v hero
+const dframe = $("#dframe");
+$$(".switch button").forEach((b) => b.addEventListener("click", () => {
+  dframe.dataset.size = b.dataset.size;
+  $$(".switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+}));
+
+// Počítadla ve statistikách
+const countEls = $$("[data-count]");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const to = Number(e.target.dataset.count);
+    if (!to) return;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min((t - t0) / 900, 1);
+      e.target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    e.target.textContent = "0";
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  countEls.forEach((el) => io.observe(el));
+}
+
+// Tlačítko nahoru
+const upBtn = $(".up");
+addEventListener("scroll", () => upBtn.classList.toggle("show", scrollY > 700), { passive: true });
 
 const form = $("#form");
 const rules = {
@@ -189,7 +220,7 @@ form.addEventListener("submit", (e) => {
 
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = "a4187bdd-0956-4526-80cc-28d48bf734e4";
-const MAIL = "david.mraz@webifycz.eu";
+const MAIL = "davidmraz@webifycz.eu";
 
 function mailFallback(data) {
   const body = encodeURIComponent(`${data.message}\n\n${data.name} (${data.email})`);
@@ -248,28 +279,6 @@ async function sendForm(ok) {
   }
 }
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const revealer = "IntersectionObserver" in window && !calm
-  ? new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
-        const el = entry.target;
-        obs.unobserve(el);
-        el.classList.add("in");
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" })
-  : null;
-
-function reveal(els) {
-  els.forEach((el, i) => {
-    if (!revealer) return;
-    el.classList.add("rv");
-    el.style.setProperty("--d", (i % 4) * 0.08 + "s");
-    revealer.observe(el);
-  });
-}
-reveal($$(".services > li, .steps li, .facts li"));
 
 const reviewsWidget = $("[data-featurable-async]");
 if (reviewsWidget) {
@@ -322,12 +331,10 @@ function loadWidget() {
 
 function applyConsent(record) {
   externalAllowed = Boolean(record && record.external);
-  $("#preview-note").hidden = externalAllowed;
   $("#reviews-gate").hidden = externalAllowed;
   const widget = $("[data-featurable-async]");
   widget.hidden = !externalAllowed;
   if (externalAllowed) loadWidget();
-  renderCards();
 }
 
 function choose(external, action) {
@@ -336,7 +343,7 @@ function choose(external, action) {
   banner.hidden = true;
   if (consentDialog.open) consentDialog.close();
   applyConsent(record);
-  if (was && !external) location.reload();
+  if (was && !external) location.reload(); // odvolání souhlasu: znovu načíst bez skriptu Featurable
 }
 
 function openConsentDialog() {
@@ -375,7 +382,6 @@ async function loadReviews() {
       $("cite", li).textContent = r.author_name;
       list.append(li);
     });
-    reveal($$("li", list));
   } catch (err) {
     list.innerHTML = "";
   }
@@ -415,6 +421,7 @@ reviewForm.addEventListener("submit", async (e) => {
 $("#year").textContent = new Date().getFullYear();
 initTheme();
 renderFilters();
+renderCards();
 const savedConsent = readConsent();
 applyConsent(savedConsent);
 banner.hidden = Boolean(savedConsent);

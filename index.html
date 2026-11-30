@@ -96,7 +96,7 @@
         "url": "https://webifycz.eu/logo.png"
       },
       "image": "https://webifycz.eu/og-image.png",
-      "email": "david.mraz@webifycz.eu",
+      "email": "davidmraz@webifycz.eu",
       "taxID": "29893810",
       "knowsLanguage": ["cs", "en"],
       "description": "Tvorba a redesign webů, e-shopů na míru, SEO optimalizace, správa sociálních sítí, online reklama a dlouhodobá údržba webu pro malé firmy a živnostníky po celé ČR.",
@@ -201,7 +201,7 @@
       "name": "David Mráz",
       "jobTitle": "Webdesigner, front-end vývojář a SEO specialista",
       "url": "https://webifycz.eu/",
-      "email": "david.mraz@webifycz.eu",
+      "email": "davidmraz@webifycz.eu",
       "worksFor": {
         "@id": "https://webifycz.eu/#business"
       },
@@ -358,7 +358,8 @@
     } catch (e) {}
     document.documentElement.classList.add("js");
   </script>
-  <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -366,7 +367,7 @@
 
   <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Souhlas s cookies" hidden>
     <p><b>Cookies a externí obsah</b></p>
-    <p>Web používá jen nezbytné ukládání dat (volba souhlasu, tmavý režim). S vaším souhlasem navíc načte externí obsah: náhledy webů (WordPress.com) a recenze z Googlu (Featurable). Žádná analytika ani reklama. <a href="cookies.html">Více o cookies</a></p>
+    <p>Web používá jen nezbytné ukládání dat (volba souhlasu, tmavý režim). S vaším souhlasem navíc načte recenze z Googlu (služba Featurable). Náhledy projektů jsou vlastní a načítají se vždy. Žádná analytika ani reklama. <a href="cookies.html">Více o cookies</a></p>
     <div class="cookie-actions">
       <button class="btn btn-ghost" type="button" id="cookie-reject">Odmítnout vše</button>
       <button class="btn btn-ghost" type="button" id="cookie-settings">Nastavení</button>
@@ -383,7 +384,7 @@
     </div>
     <div class="cd-row">
       <label><input type="checkbox" id="cd-external"><span><b>Externí obsah</b></span></label>
-      <p>Náhledy projektů ze služby WordPress.com a recenze z Googlu přes službu Featurable. Při načtení tyto služby získají vaši IP adresu a mohou ukládat vlastní data.</p>
+      <p>Recenze z Googlu přes službu Featurable. Při načtení tato služba získá vaši IP adresu a může ukládat vlastní data.</p>
     </div>
     <div class="cookie-actions">
       <button class="btn btn-ghost" type="button" id="cd-reject">Odmítnout vše</button>
@@ -405,10 +406,9 @@
     <nav id="nav" class="nav" aria-label="Hlavní navigace">
       <a href="#sluzby">Služby</a>
       <a href="#projekty">Realizace</a>
+      <a href="#dovednosti">Dovednosti</a>
       <a href="#spoluprace">Spolupráce</a>
       <a href="#recenze">Reference</a>
-      <a href="#faq">Časté otázky</a>
-      <a href="#kontakt">Kontakt</a>
       <a class="btn nav-cta" href="#kontakt">Poptávka</a>
       <button class="theme-toggle" type="button" aria-label="Přepnout na tmavý režim">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -421,55 +421,72 @@
     <section id="uvod" class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="hand">webové stránky a e-shopy pro malé firmy</p>
-          <h1>Tvoříme weby, které posouvají firmy dál.</h1>
+          <img class="hero-mark on-light" src="mark-big-on-light.png" alt="Logo WebifyCz" width="96" height="65">
+          <img class="hero-mark on-dark" src="mark-big-on-dark.png" alt="" width="96" height="65">
+          <p class="mono">Webdesign a front-end vývoj</p>
+          <h1>Tvoříme weby, které <mark>posouvají firmy dál.</mark></h1>
           <p class="lead">Navrhujeme moderní webové stránky a e-shopy, které pomáhají firmám oslovit nové zákazníky, budovat důvěryhodnost a růst online.</p>
           <p class="actions">
-            <a class="btn btn-ghost" href="#projekty">Prohlédnout realizace</a>
             <a class="btn" href="#kontakt">Nezávazná poptávka</a>
+            <a class="btn btn-ghost" href="#projekty">Prohlédnout realizace</a>
           </p>
         </div>
-        <div class="visual" aria-hidden="true">
-          <div class="browser">
-            <div class="bar"><i></i><i></i><i></i><span>vasefirma.cz</span></div>
-            <div class="page">
-              <div class="hero-blk"><img src="mark-on-dark.png" alt="" width="92" height="62"></div>
-              <div class="line"></div>
-              <div class="cols"><i></i><i></i><i></i></div>
+        <div class="demo" aria-labelledby="demo-title">
+          <div class="demo-bar">
+            <p id="demo-title" class="mono">Vyzkoušejte responzivitu</p>
+            <div class="switch" role="group" aria-label="Velikost náhledu">
+              <button type="button" data-size="desktop" aria-pressed="true">Počítač</button>
+              <button type="button" data-size="tablet" aria-pressed="false">Tablet</button>
+              <button type="button" data-size="mobile" aria-pressed="false">Mobil</button>
             </div>
           </div>
-          <div class="phone">
-            <div class="p-hero"><img src="mark-on-dark.png" alt="" width="38" height="26"></div>
-            <i></i><i></i><i></i>
-            <b></b>
+          <div class="stage">
+            <div class="dframe" id="dframe" data-size="desktop">
+              <div class="mini">
+                <div class="mini-bar"><i></i><i></i><i></i><span>vasefirma.cz</span></div>
+                <div class="mini-hero"></div>
+                <div class="mini-grid"><i></i><i></i><i></i></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+      <dl class="stats">
+        <div><dd data-count="6">6</dd><dt>realizovaných webů</dt></div>
+        <div><dd data-count="2">2</dd><dt>e-shopy</dt></div>
+        <div><dd data-count="3">3</dd><dt>jazyky na jednom webu</dt></div>
+        <div><dd data-count="0">0</dd><dt>frameworků v kódu</dt></div>
+      </dl>
     </section>
 
-    <section id="sluzby" class="section alt">
+    <div class="marquee" aria-hidden="true">
+      <div class="track"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Figma</span><span>Git</span><span>GitHub</span><span>PHP</span><span>Shoptet</span><span>Netlify</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Figma</span><span>Git</span><span>GitHub</span><span>PHP</span><span>Shoptet</span><span>Netlify</span></div>
+    </div>
+
+    <section id="sluzby" class="section">
       <div class="wrap">
         <header class="head">
+          <p class="mono">01</p>
           <h2>Služby, které vám přivedou zákazníky</h2>
           <p>Web nemá jen dobře vypadat. Má srozumitelně říct, co děláte, a usnadnit zákazníkovi, aby se vám ozval nebo u vás nakoupil.</p>
         </header>
         <ul class="services">
           <li>
             <h3>Tvorba webových stránek</h3>
-            <p class="what">Moderní, rychlé a responzivní weby pro firmy a podnikatele.</p>
-            <p class="why">Návštěvník se rychle zorientuje a snadno vás kontaktuje, ať web otevře na mobilu, tabletu, nebo počítači.</p>
+            <div><p class="what">Moderní, rychlé a responzivní weby pro firmy a podnikatele.</p>
+            <p class="why">Návštěvník se rychle zorientuje a snadno vás kontaktuje, ať web otevře na mobilu, tabletu, nebo počítači.</p></div>
             <a class="text-link" href="#kontakt" data-service="Tvorba webových stránek">Poptat tvorbu webu</a>
           </li>
           <li>
             <h3>Tvorba e-shopů</h3>
-            <p class="what">Přehledné internetové obchody připravené pro online prodej.</p>
-            <p class="why">Zákazník snadno najde produkt a dokončí objednávku. Vy získáte obchod, který můžete začít provozovat.</p>
+            <div><p class="what">Přehledné internetové obchody připravené pro online prodej.</p>
+            <p class="why">Zákazník snadno najde produkt a dokončí objednávku. Vy získáte obchod, který můžete začít provozovat.</p></div>
             <a class="text-link" href="#kontakt" data-service="Tvorba e-shopů">Poptat e-shop</a>
           </li>
           <li>
             <h3>SEO a online viditelnost</h3>
-            <p class="what">Optimalizace webových stránek pro vyhledávače a lepší dohledatelnost na Googlu.</p>
-            <p class="why">Čistá struktura a správná klíčová slova pomáhají, aby vás našli lidé, kteří právě hledají vaše služby.</p>
+            <div><p class="what">Optimalizace webových stránek pro vyhledávače a lepší dohledatelnost na Googlu.</p>
+            <p class="why">Čistá struktura a správná klíčová slova pomáhají, aby vás našli lidé, kteří právě hledají vaše služby.</p></div>
             <a class="text-link" href="#kontakt" data-service="SEO optimalizace">Poptat SEO</a>
           </li>
         </ul>
@@ -488,10 +505,10 @@
     <section id="projekty" class="section">
       <div class="wrap">
         <header class="head">
+          <p class="mono">02</p>
           <h2>Realizace</h2>
           <p>Firemní weby a e-shopy pro malé firmy a živnostníky. U každého projektu najdete odkaz na živý web.</p>
         </header>
-        <p class="consent-note" id="preview-note" hidden>Náhledy webů se načítají z externí služby WordPress.com. <button class="linklike" type="button" data-consent-grant>Zobrazit náhledy</button></p>
         <div class="filters" role="group" aria-label="Filtr projektů"></div>
         <ul class="cards" id="cards">
           <li>
@@ -552,9 +569,26 @@
       </div>
     </section>
 
-    <section id="spoluprace" class="section band">
+    <section id="dovednosti" class="section">
       <div class="wrap">
         <header class="head">
+          <p class="mono">03</p>
+          <h2>Dovednosti</h2>
+          <p>Čím web stavíme. Kód píšeme ručně, aby byl čitelný a stránka rychlá.</p>
+        </header>
+        <div class="skills">
+          <article><h3>Front-end</h3><ul><li>Sémantické HTML5</li><li>CSS Grid a Flexbox</li><li>JavaScript ES6+</li></ul></article>
+          <article><h3>Back-end a data</h3><ul><li>PHP a administrace</li><li>Google Sheets</li><li>Rezervační formuláře</li></ul></article>
+          <article><h3>Návrh</h3><ul><li>Wireframy ve Figmě</li><li>Typografie a barvy</li><li>Přístupnost</li></ul></article>
+          <article><h3>Nasazení</h3><ul><li>Git a GitHub</li><li>GitHub Pages, Netlify</li><li>Doména a hosting</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="spoluprace" class="section">
+      <div class="wrap">
+        <header class="head">
+          <p class="mono">04</p>
           <h2>Jak probíhá spolupráce</h2>
           <p>Čtyři jednoduché kroky od prvního e-mailu po spuštěný web.</p>
         </header>
@@ -570,13 +604,14 @@
     <section id="recenze" class="section">
       <div class="wrap">
         <header class="head">
-          <h2>Důvěra a reference</h2>
-          <p>Konkrétní realizace, které si můžete otevřít, a hodnocení zákazníků, která zveřejňujeme jen se souhlasem autorů.</p>
+          <p class="mono">05</p>
+          <h2>Co za mnou stojí</h2>
+          <p>Proč si firmy vybírají práci s jedním člověkem, a hodnocení zákazníků zveřejněná jen se souhlasem autorů.</p>
         </header>
-        <ul class="facts">
-          <li><strong>6</strong><span>realizovaných webů</span></li>
-          <li><strong>2</strong><span>e-shopy</span></li>
-          <li><strong>3</strong><span>jazyky na jednom webu</span></li>
+        <ul class="why-list">
+          <li><strong>Jeden člověk od návrhu po spuštění</strong><span>S vámi komunikuje přímo ten, kdo web navrhuje i programuje. Žádné předávání mezi odděleními.</span></li>
+          <li><strong>Rychlé a čisté na mobilu</strong><span>Weby jsou responzivní a bez zbytečných doplňků, takže se rychle načítají a dobře se čtou.</span></li>
+          <li><strong>Péče i po spuštění</strong><span>Aktualizace, drobné úpravy a technická podpora podle toho, co zrovna potřebujete.</span></li>
         </ul>
 
         <div class="sub-head">
@@ -619,9 +654,10 @@
       </div>
     </section>
 
-    <section id="faq" class="section alt">
+    <section id="faq" class="section">
       <div class="wrap">
         <header class="head">
+          <p class="mono">06</p>
           <h2>Časté otázky</h2>
         </header>
         <div class="faq">
@@ -635,20 +671,20 @@
       </div>
     </section>
 
-    <section id="kontakt" class="section band contact">
+    <section id="kontakt" class="section contact">
       <div class="wrap contact-grid">
         <div>
+          <p class="mono">07</p>
           <h2>Pojďme společně vytvořit váš nový web.</h2>
           <p class="lead">Napište nám svou představu. Ozveme se vám a společně najdeme vhodné řešení.</p>
           <ul class="details">
-            <li><a href="mailto:david.mraz@webifycz.eu">david.mraz@webifycz.eu</a></li>
+            <li><a href="mailto:davidmraz@webifycz.eu">davidmraz@webifycz.eu</a></li>
             <li class="who">WebifyCz, provozovatel David Mráz, IČO 29893810</li>
             <li class="social">
               <a href="https://www.instagram.com/webifycz.eu/" target="_blank" rel="noopener">Instagram ↗</a>
               <a href="https://www.tiktok.com/@webifycz.eu" target="_blank" rel="noopener">TikTok ↗</a>
             </li>
           </ul>
-          <p class="hand" aria-hidden="true">Stačí pár vět.</p>
         </div>
         <form id="form" novalidate>
           <p class="trap" aria-hidden="true"><label>Nevyplňovat: <input name="botcheck" tabindex="-1" autocomplete="off"></label></p>
@@ -697,6 +733,7 @@
       <button class="linklike" type="button" data-open-consent>Nastavení cookies</button>
     </p>
   </footer>
+  <a class="up" href="#uvod" aria-label="Zpět nahoru">↑</a>
   <script src="script.js" defer></script>
 </body>
 </html>
