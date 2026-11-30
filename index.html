@@ -14,7 +14,6 @@
   <link rel="alternate" hreflang="x-default" href="https://webifycz.eu/">
   <link rel="manifest" href="/manifest.webmanifest">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:site_name" content="WebifyCz">
   <meta property="og:title" content="Tvorba webů na míru, SEO a správa sítí pro malé firmy | WebifyCz">
   <meta property="og:description" content="Tvorba a redesign webových stránek, e-shopy na míru, SEO optimalizace a správa sociálních sítí pro malé firmy a živnostníky. Nezávazná poptávka.">
@@ -28,14 +27,12 @@
   <meta property="og:image:alt" content="WebifyCz – Tvorba webů, SEO a sociální sítě pro malé firmy">
   <meta property="og:locale" content="cs_CZ">
 
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tvorba webů na míru, SEO a správa sítí pro malé firmy | WebifyCz">
   <meta name="twitter:description" content="Tvorba a redesign webových stránek, e-shopy na míru, SEO optimalizace a správa sociálních sítí pro malé firmy a živnostníky. Nezávazná poptávka.">
   <meta name="twitter:image" content="https://webifycz.eu/og-image.png">
   <meta name="twitter:image:alt" content="WebifyCz – Tvorba webů, SEO a sociální sítě pro malé firmy">
 
-  <!-- Strukturovaná data JSON-LD -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +70,6 @@
         "@id": "https://webifycz.eu/#breadcrumb"
       },
       "inLanguage": "cs-CZ",
-      "datePublished": "2025-01-01",
       "dateModified": "2026-11-27"
     },
     {
@@ -102,7 +98,6 @@
       "image": "https://webifycz.eu/og-image.png",
       "email": "davidmraz@webifycz.eu",
       "taxID": "29893810",
-      "priceRange": "$$",
       "knowsLanguage": ["cs", "en"],
       "description": "Tvorba a redesign webů, e-shopů na míru, SEO optimalizace, správa sociálních sítí, online reklama a dlouhodobá údržba webu pro malé firmy a živnostníky po celé ČR.",
       "areaServed": {
@@ -352,13 +347,41 @@
     } catch (e) {}
     document.documentElement.classList.add("js");
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Souhlas s cookies" hidden>
+    <p><b>Cookies a externí obsah</b></p>
+    <p>Web používá jen nezbytné ukládání dat (volba souhlasu, tmavý režim). S vaším souhlasem navíc načte externí obsah: náhledy webů (WordPress.com) a recenze z Googlu (Featurable). Žádná analytika ani reklama. <a href="cookies.html">Více o cookies</a></p>
+    <div class="cookie-actions">
+      <button class="btn btn-ghost" type="button" id="cookie-reject">Odmítnout vše</button>
+      <button class="btn btn-ghost" type="button" id="cookie-settings">Nastavení</button>
+      <button class="btn btn-ghost" type="button" id="cookie-accept">Přijmout vše</button>
+    </div>
+  </div>
+
+  <dialog id="cookie-dialog" aria-labelledby="cd-title">
+    <button class="close cd-close" type="button" aria-label="Zavřít">×</button>
+    <h3 id="cd-title">Nastavení cookies</h3>
+    <div class="cd-row">
+      <label><input type="checkbox" checked disabled><span><b>Nezbytné</b> (vždy zapnuto)</span></label>
+      <p>Ukládá vaši volbu souhlasu a zvolený světlý nebo tmavý režim přímo ve vašem prohlížeči.</p>
+    </div>
+    <div class="cd-row">
+      <label><input type="checkbox" id="cd-external"><span><b>Externí obsah</b></span></label>
+      <p>Náhledy projektů ze služby WordPress.com a recenze z Googlu přes službu Featurable. Při načtení tyto služby získají vaši IP adresu a mohou ukládat vlastní data.</p>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-ghost" type="button" id="cd-reject">Odmítnout vše</button>
+      <button class="btn btn-ghost" type="button" id="cd-save">Uložit výběr</button>
+      <button class="btn btn-ghost" type="button" id="cd-accept">Přijmout vše</button>
+    </div>
+    <p class="note"><a href="cookies.html">Zásady cookies</a> · <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></p>
+  </dialog>
+
 
   <header class="top">
     <a class="brand" href="#uvod" aria-label="WebifyCz – tvorba webů a SEO, úvod">
@@ -490,45 +513,46 @@
         <h2>Realizované projekty a reference</h2>
         <p class="intro">Firemní weby a e-shopy pro malé firmy a živnostníky. U každého projektu najdete náhled, krátký popis a odkaz na živý web.</p>
       </header>
+      <p class="consent-note" id="preview-note" hidden>Náhledy webů se načítají z externí služby WordPress.com. <button class="linklike" type="button" data-consent-grant>Zobrazit náhledy</button></p>
       <div class="filters" role="group" aria-label="Filtr projektů"></div>
       <ul class="cards" id="cards">
         <li>
-          <a class="shot" href="https://krok-ven.cz/" target="_blank" rel="noopener" aria-label="Otevřít web Krok ven"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkrok-ven.cz%2F?w=800&h=500" alt="Náhled webu Krok ven – firemní web a e-shop"></a>
+          <a class="shot" href="https://krok-ven.cz/" target="_blank" rel="noopener" aria-label="Otevřít web Krok ven"></a>
           <p class="meta"><span class="no">01</span><span class="cat">E-shop a administrace</span></p>
           <h3>Krok ven</h3>
           <p class="sum">Firemní web propojený s e-shopem na platformě Shoptet a vlastní administrací.</p>
           <p class="links"><a class="visit" href="https://krok-ven.cz/" target="_blank" rel="noopener">Otevřít web ↗</a></p>
         </li>
         <li>
-          <a class="shot" href="https://karosarstvistepanekpneuservis.cz/" target="_blank" rel="noopener" aria-label="Otevřít web Štěpánek autoservis"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkarosarstvistepanekpneuservis.cz%2F?w=800&h=500" alt="Náhled webu Štěpánek autoservis"></a>
+          <a class="shot" href="https://karosarstvistepanekpneuservis.cz/" target="_blank" rel="noopener" aria-label="Otevřít web Štěpánek autoservis"></a>
           <p class="meta"><span class="no">02</span><span class="cat">Firemní web</span></p>
           <h3>Štěpánek autoservis</h3>
           <p class="sum">Web karosářství, autoservisu a pneuservisu s galerií zakázek před/po a poptávkovým formulářem.</p>
           <p class="links"><a class="visit" href="https://karosarstvistepanekpneuservis.cz/" target="_blank" rel="noopener">Otevřít web ↗</a></p>
         </li>
         <li>
-          <a class="shot" href="https://www.meloancredit.cz/" target="_blank" rel="noopener" aria-label="Otevřít web MeLoan Credit"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.meloancredit.cz%2F?w=800&h=500" alt="Náhled webu MeLoan Credit"></a>
+          <a class="shot" href="https://www.meloancredit.cz/" target="_blank" rel="noopener" aria-label="Otevřít web MeLoan Credit"></a>
           <p class="meta"><span class="no">03</span><span class="cat">Firemní web</span></p>
           <h3>MeLoan Credit</h3>
           <p class="sum">Web finanční společnosti s vlastní administrací.</p>
           <p class="links"><a class="visit" href="https://www.meloancredit.cz/" target="_blank" rel="noopener">Otevřít web ↗</a></p>
         </li>
         <li>
-          <a class="shot" href="https://vextrobau.cz/" target="_blank" rel="noopener" aria-label="Otevřít web VextroBau"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fvextrobau.cz%2F?w=800&h=500" alt="Náhled webu VextroBau – vícejazyčný web"></a>
+          <a class="shot" href="https://vextrobau.cz/" target="_blank" rel="noopener" aria-label="Otevřít web VextroBau"></a>
           <p class="meta"><span class="no">04</span><span class="cat">Firemní web</span></p>
           <h3>VextroBau</h3>
           <p class="sum">Web servisní firmy ve třech jazycích (čeština, němčina a angličtina).</p>
           <p class="links"><a class="visit" href="https://vextrobau.cz/" target="_blank" rel="noopener">Otevřít web ↗</a></p>
         </li>
         <li>
-          <a class="shot" href="https://www.fotbalovey.shop/" target="_blank" rel="noopener" aria-label="Otevřít web Fotbalové vybavení"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.fotbalovey.shop%2F?w=800&h=500" alt="Náhled e-shopu Fotbalové vybavení"></a>
+          <a class="shot" href="https://www.fotbalovey.shop/" target="_blank" rel="noopener" aria-label="Otevřít web Fotbalové vybavení"></a>
           <p class="meta"><span class="no">05</span><span class="cat">E-shop a administrace</span></p>
           <h3>Fotbalové vybavení</h3>
           <p class="sum">E-shop s fotbalovým vybavením, produktovým katalogem a online objednávkami.</p>
           <p class="links"><a class="visit" href="https://www.fotbalovey.shop/" target="_blank" rel="noopener">Otevřít web ↗</a></p>
         </li>
         <li>
-          <a class="shot" href="https://www.ahterapie.cz/" target="_blank" rel="noopener" aria-label="Otevřít web AH terapie"><img loading="lazy" width="800" height="500" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fwww.ahterapie.cz%2F?w=800&h=500" alt="Náhled webu AH terapie"></a>
+          <a class="shot" href="https://www.ahterapie.cz/" target="_blank" rel="noopener" aria-label="Otevřít web AH terapie"></a>
           <p class="meta"><span class="no">06</span><span class="cat">Firemní web</span></p>
           <h3>AH terapie</h3>
           <p class="sum">Prezentační web terapeutických služeb s přehledem služeb a kontaktem.</p>
@@ -587,7 +611,38 @@
         <p class="intro">Spokojený zákazník? Napište mi recenzi na Googlu. Pomůžete tím dalším firmám, které spolehlivého webdesignéra teprve hledají.</p>
         <p class="actions"><a class="btn" href="https://g.page/r/CSyCGl0vbH-dEAE/review" target="_blank" rel="noopener">Napsat recenzi na Googlu ↗</a></p>
       </header>
-      <div id="featurable-8617893f-26ac-496a-a7cc-c2550ad087d7" data-featurable-async></div>
+      <div class="gate" id="reviews-gate">
+        <p>Recenze z Googlu zobrazuje externí služba Featurable. Po kliknutí se obsah načte z jejích serverů a může se k nim přenést vaše IP adresa.</p>
+        <button class="btn btn-ghost" type="button" data-consent-grant>Zobrazit recenze z Googlu</button>
+      </div>
+      <div id="featurable-8617893f-26ac-496a-a7cc-c2550ad087d7" data-featurable-async hidden></div>
+      <ul class="reviews" id="reviews"></ul>
+      <details class="review-form">
+        <summary>Napsat recenzi přímo na webu</summary>
+        <form id="review-form" novalidate>
+          <p class="trap" aria-hidden="true"><label>Nevyplňovat: <input name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+          <fieldset class="chips">
+            <legend>Hodnocení</legend>
+            <label class="chip"><input type="radio" name="rating" value="1"><span>1 ★</span></label>
+            <label class="chip"><input type="radio" name="rating" value="2"><span>2 ★</span></label>
+            <label class="chip"><input type="radio" name="rating" value="3"><span>3 ★</span></label>
+            <label class="chip"><input type="radio" name="rating" value="4"><span>4 ★</span></label>
+            <label class="chip"><input type="radio" name="rating" value="5"><span>5 ★</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="rv-author">Jméno nebo přezdívka</label>
+            <input id="rv-author" name="author" type="text" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field wide">
+            <label for="rv-body">Recenze</label>
+            <textarea id="rv-body" name="body" rows="4" maxlength="1500"></textarea>
+          </div>
+          <label class="agree wide"><input type="checkbox" name="consent"><span>Souhlasím se zveřejněním recenze na tomto webu pod uvedeným jménem. Souhlas mohu kdykoli odvolat e-mailem.</span></label>
+          <button class="btn" type="submit">Odeslat recenzi</button>
+          <p class="ok" id="review-msg" role="status"></p>
+          <p class="note wide">Recenze se zobrazí po schválení. <a href="ochrana-osobnich-udaju.html">Zásady ochrany osobních údajů</a>.</p>
+        </form>
+      </details>
     </section>
 
     <section id="kontakt" class="section contact">
@@ -629,7 +684,7 @@
           <p class="error" id="msg-err" role="alert"></p>
         </div>
         <button class="btn" type="submit">Odeslat nezávaznou poptávku →</button>
-        <p class="note">Odesláním nic neobjednáváte.</p>
+        <p class="note">Odesláním nic neobjednáváte. Údaje použiji jen k odpovědi na vaši poptávku. <a href="ochrana-osobnich-udaju.html">Zásady ochrany osobních údajů</a>.</p>
         <p class="ok" id="ok" role="status"></p>
       </form>
     </section>
@@ -643,6 +698,9 @@
       <a href="#kontakt">Kontakt</a>
       <a href="https://www.instagram.com/webifycz.eu/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@webifycz.eu" target="_blank" rel="noopener">TikTok</a>
+      <a href="ochrana-osobnich-udaju.html">Ochrana údajů</a>
+      <a href="cookies.html">Cookies</a>
+      <button class="linklike" type="button" data-open-consent>Nastavení cookies</button>
       <a href="#uvod">Nahoru ↑</a>
     </p>
   </footer>
@@ -659,8 +717,6 @@
     <ul id="m-list"></ul>
     <p><a id="m-link" class="btn" href="#" target="_blank" rel="noopener" hidden>Otevřít web ↗</a></p>
   </dialog>
-
-  <script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,28 @@
 "use strict";
 
+const SUPABASE_URL = "https://ajsqnufpavmggtobypcd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
+const POLICY_VERSION = "v1";
+const CONSENT_KEY = "webify_consent";
+const CONSENT_DAYS = 180;
+const WIDGET_SRC = "https://featurable.com/assets/bundle.js";
+
+function db(path, options = {}) {
+  return fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    ...options,
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal", ...(options.headers || {}) },
+  });
+}
+
+function newId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
 const PROJECTS = [
   { title: "Krok ven", category: "E-shop a administrace", summary: "Firemní web propojený s e-shopem a vlastní administrací.",
     features: ["Firemní web", "E-shop na platformě Shoptet", "Administrace"],
@@ -19,6 +42,12 @@ const PROJECTS = [
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+let externalAllowed = false;
+let widgetLoaded = false;
+const banner = $("#cookie-banner");
+const consentDialog = $("#cookie-dialog");
+
 
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
@@ -104,12 +133,17 @@ function renderCards() {
     shot.href = p.url;
     shot.setAttribute("aria-label", "Otevřít web " + p.title);
     const img = $("img", li);
-    img.src = previewSrc(p);
-    img.alt = "Náhled webu " + p.title;
-    if (img.complete && img.naturalWidth) shot.classList.add("loaded");
-    img.decoding = "async";
-    img.addEventListener("load", () => shot.classList.add("loaded"));
-    img.addEventListener("error", () => shot.classList.add("no-img"));
+    if (!externalAllowed) {
+      img.remove();
+      shot.classList.add("no-img");
+    } else {
+      img.src = previewSrc(p);
+      img.alt = "Náhled webu " + p.title;
+      if (img.complete && img.naturalWidth) shot.classList.add("loaded");
+      img.decoding = "async";
+      img.addEventListener("load", () => shot.classList.add("loaded"));
+      img.addEventListener("error", () => shot.classList.add("no-img"));
+    }
     $(".no", li).textContent = String(i + 1).padStart(2, "0");
     $(".cat", li).textContent = p.category;
     $("h3", li).textContent = p.title;
@@ -203,39 +237,50 @@ async function sendForm(ok) {
   const extra = [services.length ? "Zájem o: " + services.join(", ") : "", raw.phone ? "Telefon: " + raw.phone : ""].filter(Boolean).join("\n");
   const data = { name: raw.name, email: raw.email, message: raw.msg + (extra ? "\n\n" + extra : "") };
   if (raw.botcheck) {
-    ok.textContent = "Díky, zpráva je odeslaná.";
+    ok.textContent = "Díky, poptávka je odeslaná.";
     return;
   }
   btn.disabled = true;
   ok.textContent = "Odesílám…";
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...data, access_key: ACCESS_KEY, subject: "Nová poptávka z webu WebifyCz od: " + data.name, from_name: "Web WebifyCz" }),
-      signal: ctrl.signal,
-    });
+  const toDatabase = db("inquiries", {
+    method: "POST",
+    signal: ctrl.signal,
+    body: JSON.stringify({
+      name: raw.name.trim(),
+      email: raw.email.trim(),
+      phone: raw.phone && raw.phone.trim() ? raw.phone.trim() : null,
+      services,
+      message: raw.msg.trim(),
+      privacy_notice_version: POLICY_VERSION,
+    }),
+  }).then((res) => res.ok);
+  const toEmail = fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ ...data, access_key: ACCESS_KEY, subject: "Nová poptávka z webu WebifyCz od: " + data.name, from_name: "Web WebifyCz" }),
+    signal: ctrl.signal,
+  }).then(async (res) => {
     const json = await res.json();
-    if (!res.ok || !json.success) throw new Error(json.message || res.status);
+    return res.ok && Boolean(json.success);
+  });
+  const results = await Promise.allSettled([toDatabase, toEmail]);
+  clearTimeout(timer);
+  btn.disabled = false;
+  if (results.some((r) => r.status === "fulfilled" && r.value === true)) {
     ok.textContent = "Díky, poptávka je odeslaná. Ozvu se vám co nejdřív.";
     form.reset();
     fields.forEach((f) => f.setAttribute("aria-invalid", "false"));
-  } catch (err) {
-    console.warn("Formulář:", err.message);
+  } else {
     ok.innerHTML = "";
-    ok.append("Zprávu se nepodařilo odeslat přes formulář. ");
+    ok.append("Poptávku se nepodařilo odeslat. ");
     const a = document.createElement("a");
     a.href = mailFallback(data);
     a.textContent = "Otevřít ji v e-mailovém programu";
     ok.append(a, ".");
-  } finally {
-    clearTimeout(timer);
-    btn.disabled = false;
   }
 }
-
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -286,7 +331,7 @@ let ticking = false;
 function onScroll() {
   const y = window.scrollY;
   up.classList.toggle("show", y > 900);
-  stickyCta.classList.toggle("show", y > 500 && contactEl.getBoundingClientRect().top > innerHeight * 0.6);
+  stickyCta.classList.toggle("show", banner.hidden && y > 500 && contactEl.getBoundingClientRect().top > innerHeight * 0.6);
   if (!calm) document.documentElement.style.setProperty("--y", y);
   ticking = false;
 }
@@ -310,7 +355,137 @@ if (reviewsWidget) {
   watcher.observe(reviewsWidget, { childList: true, subtree: true, characterData: true });
 }
 
+
+function readConsent() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (!c || c.v !== POLICY_VERSION || Date.now() - c.ts > CONSENT_DAYS * 864e5) return null;
+    return c;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeConsent(external, action) {
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch (e) {}
+  const record = { v: POLICY_VERSION, ts: Date.now(), external, vid: (old && old.vid) || newId() };
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify(record)); } catch (e) {}
+  db("consent_logs", {
+    method: "POST",
+    keepalive: true,
+    body: JSON.stringify({ visitor_id: record.vid, policy_version: POLICY_VERSION, external_content: external, action }),
+  }).catch(() => {});
+  return record;
+}
+
+function loadWidget() {
+  if (widgetLoaded) return;
+  widgetLoaded = true;
+  const s = document.createElement("script");
+  s.src = WIDGET_SRC;
+  s.defer = true;
+  s.charset = "UTF-8";
+  document.body.append(s);
+}
+
+function applyConsent(record) {
+  externalAllowed = Boolean(record && record.external);
+  $("#preview-note").hidden = externalAllowed;
+  $("#reviews-gate").hidden = externalAllowed;
+  const widget = $("[data-featurable-async]");
+  widget.hidden = !externalAllowed;
+  if (externalAllowed) loadWidget();
+  renderCards();
+}
+
+function choose(external, action) {
+  const was = externalAllowed;
+  const record = writeConsent(external, action);
+  banner.hidden = true;
+  if (consentDialog.open) consentDialog.close();
+  applyConsent(record);
+  if (was && !external) location.reload();
+}
+
+function openConsentDialog() {
+  $("#cd-external").checked = externalAllowed;
+  consentDialog.showModal();
+}
+
+$("#cookie-accept").addEventListener("click", () => choose(true, "accept_all"));
+$("#cookie-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cookie-settings").addEventListener("click", openConsentDialog);
+$("#cd-accept").addEventListener("click", () => choose(true, "accept_all"));
+$("#cd-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cd-save").addEventListener("click", () => {
+  const external = $("#cd-external").checked;
+  choose(external, external ? "custom" : "withdraw");
+});
+$(".cd-close", consentDialog).addEventListener("click", () => consentDialog.close());
+$$("[data-open-consent]").forEach((b) => b.addEventListener("click", openConsentDialog));
+$$("[data-consent-grant]").forEach((b) => b.addEventListener("click", () => choose(true, "custom")));
+
+async function loadReviews() {
+  const list = $("#reviews");
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?select=author_name,rating,body&approved=eq.true&order=created_at.desc&limit=12`, {
+      headers: { apikey: SUPABASE_KEY },
+    });
+    if (!res.ok) throw new Error(res.status);
+    const rows = await res.json();
+    rows.forEach((r) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="stars" role="img"></span><blockquote></blockquote><cite></cite>`;
+      const stars = $(".stars", li);
+      stars.textContent = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+      stars.setAttribute("aria-label", `${r.rating} z 5 hvězdiček`);
+      $("blockquote", li).textContent = r.body;
+      $("cite", li).textContent = r.author_name;
+      list.append(li);
+    });
+    reveal($$("li", list));
+  } catch (err) {
+    list.innerHTML = "";
+  }
+}
+
+const reviewForm = $("#review-form");
+reviewForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(reviewForm);
+  const msg = $("#review-msg");
+  if (fd.get("botcheck")) {
+    msg.textContent = "Díky!";
+    return;
+  }
+  const author = String(fd.get("author") || "").trim();
+  const body = String(fd.get("body") || "").trim();
+  const rating = Number(fd.get("rating"));
+  if (author.length < 2 || body.length < 10 || !rating || !fd.get("consent")) {
+    msg.textContent = "Vyplňte hodnocení, jméno a text recenze (alespoň 10 znaků) a potvrďte souhlas se zveřejněním.";
+    return;
+  }
+  const btn = $("button[type=submit]", reviewForm);
+  btn.disabled = true;
+  msg.textContent = "Odesílám…";
+  try {
+    const res = await db("reviews", { method: "POST", body: JSON.stringify({ author_name: author, rating, body, publish_consent: true }) });
+    if (!res.ok) throw new Error(res.status);
+    msg.textContent = "Díky! Recenze se na webu objeví po schválení.";
+    reviewForm.reset();
+  } catch (err) {
+    msg.textContent = "Recenzi se nepodařilo odeslat. Zkuste to prosím později.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 $("#year").textContent = new Date().getFullYear();
 initTheme();
 renderFilters();
-renderCards();
+const savedConsent = readConsent();
+applyConsent(savedConsent);
+banner.hidden = Boolean(savedConsent);
+loadReviews();
+if (location.hash === "#nastaveni-cookies") openConsentDialog();
