@@ -24,20 +24,14 @@ function newId() {
 }
 
 const PROJECTS = [
-  { title: "Krok ven", category: "E-shop a administrace", summary: "Firemní web propojený s e-shopem a vlastní administrací.",
-    features: ["Firemní web", "E-shop na platformě Shoptet", "Administrace"],
-    url: "https://krok-ven.cz/", links: [{ label: "E-shop", url: "https://821001.myshoptet.com/" }] },
-  { title: "Štěpánek autoservis", category: "Firemní web", summary: "Web karosářství, autoservisu a pneuservisu.",
-    features: ["Galerie zakázek s posuvníkem před/po", "Formulář pro poptávku"],
+  { title: "Krok ven", category: "E-shop", summary: "Firemní web propojený s e-shopem na platformě Shoptet a vlastní administrací.",
+    url: "https://krok-ven.cz/", links: [{ label: "Otevřít e-shop", url: "https://821001.myshoptet.com/" }] },
+  { title: "Štěpánek autoservis", category: "Firemní web", summary: "Web karosářství, autoservisu a pneuservisu s galerií zakázek před/po a poptávkovým formulářem.",
     url: "https://karosarstvistepanekpneuservis.cz/" },
-  { title: "MeLoan Credit", category: "Firemní web", summary: "Web finanční společnosti s administrací.",
-    features: ["Veřejný web", "Administrace"], url: "https://www.meloancredit.cz/" },
-  { title: "VextroBau", category: "Firemní web", summary: "Web servisní firmy ve třech jazycích.",
-    features: ["Čeština, němčina a angličtina", "Přepínání jazyků"], url: "https://vextrobau.cz/" },
-  { title: "Fotbalové vybavení", category: "E-shop a administrace", summary: "E-shop s fotbalovým vybavením.",
-    features: ["Produktový katalog", "Objednávky online"], url: "https://www.fotbalovey.shop/" },
-  { title: "AH terapie", category: "Firemní web", summary: "Prezentační web terapeutických služeb.",
-    features: ["Přehled služeb", "Kontakt"], url: "https://www.ahterapie.cz/" },
+  { title: "MeLoan Credit", category: "Firemní web", summary: "Web finanční společnosti s vlastní administrací.", url: "https://www.meloancredit.cz/" },
+  { title: "VextroBau", category: "Firemní web", summary: "Web servisní firmy ve třech jazycích (čeština, němčina a angličtina).", url: "https://vextrobau.cz/" },
+  { title: "Fotbalové vybavení", category: "E-shop", summary: "E-shop s fotbalovým vybavením, produktovým katalogem a online objednávkami.", url: "https://www.fotbalovey.shop/" },
+  { title: "AH terapie", category: "Firemní web", summary: "Prezentační web terapeutických služeb s přehledem služeb a kontaktem.", url: "https://www.ahterapie.cz/" },
 ];
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -52,7 +46,7 @@ const consentDialog = $("#cookie-dialog");
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeBtn.textContent = theme === "dark" ? "Světlý režim" : "Tmavý režim";
+  themeBtn.setAttribute("aria-label", theme === "dark" ? "Přepnout na světlý režim" : "Přepnout na tmavý režim");
 }
 function initTheme() {
   let saved = null;
@@ -89,19 +83,9 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 $$("main section[id]").forEach((s) => sectionObserver.observe(s));
 
-const frame = $("#frame");
-$$(".switch button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    frame.dataset.size = btn.dataset.size;
-    $$(".switch button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-  });
-});
-
 const cardsEl = $("#cards");
 const filtersEl = $(".filters");
-const modal = $("#modal");
 let activeCategory = "Vše";
-let lastFocus = null;
 
 function renderFilters() {
   const cats = ["Vše", ...new Set(PROJECTS.map((p) => p.category))];
@@ -116,74 +100,56 @@ function renderFilters() {
   });
 }
 
-const previewSrc = (p) => p.img || `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=800&h=500`;
+const previewSrc = (p) => p.img || `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=1200&h=750`;
+const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 
 function renderCards() {
   cardsEl.innerHTML = "";
-  PROJECTS.forEach((p, i) => {
+  PROJECTS.forEach((p) => {
     if (activeCategory !== "Vše" && p.category !== activeCategory) return;
     const li = document.createElement("li");
     li.innerHTML = `
-      <a class="shot" target="_blank" rel="noopener"><img loading="lazy" width="800" height="500" alt=""></a>
-      <p class="meta"><span class="no"></span><span class="cat"></span></p>
-      <h3></h3>
-      <p class="sum"></p>
-      <p class="links"><a class="visit" target="_blank" rel="noopener">Otevřít web ↗</a><button class="more" type="button">Zobrazit detail</button></p>`;
+      <a class="shot" target="_blank" rel="noopener">
+        <span class="bar"><i></i><i></i><i></i><em></em></span>
+        <span class="view"><img class="ph" src="mark-on-dark.png" alt="" width="160" height="108"></span>
+      </a>
+      <div class="info">
+        <p class="cat"></p>
+        <h3></h3>
+        <p class="sum"></p>
+        <p class="links"><a class="text-link visit" target="_blank" rel="noopener">Otevřít web ↗</a></p>
+      </div>`;
     const shot = $(".shot", li);
     shot.href = p.url;
     shot.setAttribute("aria-label", "Otevřít web " + p.title);
-    const img = $("img", li);
-    if (!externalAllowed) {
-      img.remove();
-      shot.classList.add("no-img");
-    } else {
-      img.src = previewSrc(p);
-      img.alt = "Náhled webu " + p.title;
-      if (img.complete && img.naturalWidth) shot.classList.add("loaded");
+    $(".bar em", li).textContent = hostOf(p.url);
+    if (externalAllowed) {
+      const img = document.createElement("img");
+      img.loading = "lazy";
       img.decoding = "async";
+      img.width = 1200;
+      img.height = 750;
+      img.alt = "Náhled webu " + p.title;
       img.addEventListener("load", () => shot.classList.add("loaded"));
-      img.addEventListener("error", () => shot.classList.add("no-img"));
+      img.src = previewSrc(p);
+      if (img.complete && img.naturalWidth) shot.classList.add("loaded");
+      $(".view", li).append(img);
     }
-    $(".no", li).textContent = String(i + 1).padStart(2, "0");
     $(".cat", li).textContent = p.category;
     $("h3", li).textContent = p.title;
     $(".sum", li).textContent = p.summary;
     $(".visit", li).href = p.url;
-    $(".more", li).addEventListener("click", () => openModal(p));
+    (p.links || []).forEach((l) => {
+      const a = document.createElement("a");
+      a.className = "text-link";
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = l.label + " ↗";
+      $(".links", li).append(a);
+    });
     cardsEl.append(li);
   });
   reveal($$("li", cardsEl));
 }
-
-
-function openModal(p) {
-  $("#m-title").textContent = p.title;
-  $("#m-cat").textContent = p.category;
-  $("#m-text").textContent = p.summary;
-  const list = $("#m-list");
-  list.innerHTML = "";
-  p.features.forEach((f) => {
-    const li = document.createElement("li");
-    li.textContent = f;
-    list.append(li);
-  });
-  const link = $("#m-link");
-  link.hidden = !p.url;
-  if (p.url) link.href = p.url;
-  $$(".m-extra").forEach((e) => e.remove());
-  (p.links || []).forEach((l) => {
-    const a = document.createElement("a");
-    a.className = "btn btn-ghost m-extra";
-    a.href = l.url; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "Otevřít: " + l.label + " ↗";
-    link.after(" ", a);
-  });
-  lastFocus = document.activeElement;
-  modal.showModal();
-}
-modal.addEventListener("close", () => lastFocus && lastFocus.focus());
-$(".close", modal).addEventListener("click", () => modal.close());
-modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
 
 const form = $("#form");
 const rules = {
@@ -193,7 +159,7 @@ const rules = {
   phone: (v) => (!v.trim() || /^[+\d][\d\s()+-]{6,}$/.test(v.trim()) ? "" : "Telefon zadejte třeba ve tvaru +420 123 456 789, nebo pole nechte prázdné."),
 };
 
-$$(".services a[data-service]").forEach((a) => {
+$$("a[data-service]").forEach((a) => {
   a.addEventListener("click", () => {
     const chip = $$("input[name=service]").find((i) => i.value === a.dataset.service);
     if (chip) chip.checked = true;
@@ -223,7 +189,7 @@ form.addEventListener("submit", (e) => {
 
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = "a4187bdd-0956-4526-80cc-28d48bf734e4";
-const MAIL = "davidmraz@webifycz.eu";
+const MAIL = "david.mraz@webifycz.eu";
 
 function mailFallback(data) {
   const body = encodeURIComponent(`${data.message}\n\n${data.name} (${data.email})`);
@@ -290,55 +256,20 @@ const revealer = "IntersectionObserver" in window && !calm
         if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
         const el = entry.target;
         obs.unobserve(el);
-        el.classList.add("in", "seen");
-        setTimeout(() => el.classList.remove("rv", "in"), 1300);
+        el.classList.add("in");
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" })
   : null;
 
 function reveal(els) {
   els.forEach((el, i) => {
-    if (!revealer) { el.classList.add("seen"); return; }
+    if (!revealer) return;
     el.classList.add("rv");
     el.style.setProperty("--d", (i % 4) * 0.08 + "s");
     revealer.observe(el);
   });
 }
-reveal($$(".head, .demo, .stats div, .services li, .skills article, .big, .steps li, .contact form, .mail"));
-
-if (!calm) {
-  const counter = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      obs.unobserve(entry.target);
-      const end = Number(entry.target.dataset.count);
-      const t0 = performance.now();
-      const tick = (now) => {
-        const k = Math.min((now - t0) / 1000, 1);
-        entry.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.6 });
-  $$("[data-count]").forEach((el) => { el.textContent = "0"; counter.observe(el); });
-}
-
-const up = $(".up");
-const stickyCta = $(".sticky-cta");
-const contactEl = $("#kontakt");
-let ticking = false;
-function onScroll() {
-  const y = window.scrollY;
-  up.classList.toggle("show", y > 900);
-  stickyCta.classList.toggle("show", banner.hidden && y > 500 && contactEl.getBoundingClientRect().top > innerHeight * 0.6);
-  if (!calm) document.documentElement.style.setProperty("--y", y);
-  ticking = false;
-}
-addEventListener("scroll", () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-}, { passive: true });
-onScroll();
+reveal($$(".services > li, .steps li, .facts li"));
 
 const reviewsWidget = $("[data-featurable-async]");
 if (reviewsWidget) {
