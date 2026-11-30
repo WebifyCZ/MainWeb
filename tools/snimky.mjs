@@ -11,7 +11,6 @@ const SITES = {
   "stepanek-autoservis": "https://karosarstvistepanekpneuservis.cz/",
   "meloan-credit": "https://www.meloancredit.cz/",
   "vextrobau": "https://vextrobau.cz/",
-  "fotbalove-vybaveni": "https://www.fotbalovey.shop/",
   "ah-terapie": "https://www.ahterapie.cz/",
 };
 

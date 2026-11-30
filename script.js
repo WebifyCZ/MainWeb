@@ -30,7 +30,6 @@ const PROJECTS = [
     url: "https://karosarstvistepanekpneuservis.cz/" },
   { title: "MeLoan Credit", slug: "meloan-credit", category: "Firemní web", summary: "Web finanční společnosti s vlastní administrací.", url: "https://www.meloancredit.cz/" },
   { title: "VextroBau", slug: "vextrobau", category: "Firemní web", summary: "Web servisní firmy ve třech jazycích (čeština, němčina a angličtina).", url: "https://vextrobau.cz/" },
-  { title: "Fotbalové vybavení", slug: "fotbalove-vybaveni", category: "E-shop", summary: "E-shop s fotbalovým vybavením, produktovým katalogem a online objednávkami.", url: "https://www.fotbalovey.shop/" },
   { title: "AH terapie", slug: "ah-terapie", category: "Firemní web", summary: "Prezentační web terapeutických služeb s přehledem služeb a kontaktem.", url: "https://www.ahterapie.cz/" },
 ];
 
@@ -113,7 +112,7 @@ const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
 function renderCards() {
   cardsEl.innerHTML = "";
   let n = 0;
-  PROJECTS.forEach((p, i) => {
+  PROJECTS.forEach((p) => {
     if (activeCategory !== "Vše" && p.category !== activeCategory) return;
     n += 1;
     const li = document.createElement("li");
@@ -123,7 +122,7 @@ function renderCards() {
         <img width="1440" height="900" loading="lazy" decoding="async" alt="">
       </a>
       <div class="info">
-        <p class="meta"><span class="no"></span><span class="cat"></span></p>
+        <p class="cat"></p>
         <h3></h3>
         <p class="sum"></p>
         <p class="links"><a class="visit" target="_blank" rel="noopener">Otevřít web ↗</a></p>
@@ -136,7 +135,6 @@ function renderCards() {
     img.alt = "Náhled webu " + p.title;
     img.src = `img/projekty/${p.slug}.jpg`;
     watchImage(img);
-    $(".no", li).textContent = String(i + 1).padStart(2, "0");
     $(".cat", li).textContent = p.category;
     $("h3", li).textContent = p.title;
     $(".sum", li).textContent = p.summary;
