@@ -9,3 +9,8 @@
 ## Administrace (`/admin.html`)
 - Stránka s přihlášením (Supabase Auth) pro správu poptávek (změna stavu, odpověď e-mailem, smazání) a recenzí (schválení, skrytí, smazání). Není v sitemap a má `noindex`.
 - Zprovoznění: 1) Supabase → Authentication → Users → Add user (e-mail + heslo). 2) Authentication → Sign In / Providers → Email → vypnout „Allow new users to sign up“. 3) Spustit v SQL Editoru `supabase/admin.sql` (e-mail správce je v něm nastavený na david.mraz@webifycz.eu).
+
+## Náhledy realizací (`img/projekty/`)
+Náhledy jsou soubory přímo na tomto webu, takže se zobrazují bez souhlasu s cookies. Název souboru odpovídá projektu: `krok-ven.jpg`, `stepanek-autoservis.jpg`, `meloan-credit.jpg`, `vextrobau.jpg`, `fotbalove-vybaveni.jpg`, `ah-terapie.jpg` (doporučeno 1440×900, JPG).
+Pokud soubor chybí, zobrazí se místo něj názvová karta projektu.
+Snímky lze vytvořit příkazem `node tools/snimky.mjs` (viz komentář na začátku souboru) nebo nahrát vlastní.
