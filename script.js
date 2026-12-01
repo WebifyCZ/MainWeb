@@ -128,7 +128,7 @@ form.addEventListener("submit", (e) => {
 
 const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = "a4187bdd-0956-4526-80cc-28d48bf734e4";
-const MAIL = "david.mraz@webifycz.eu";
+const MAIL = "davidmraz@webifycz.eu";
 
 function mailFallback(data) {
   const body = encodeURIComponent(`${data.message}\n\n${data.name} (${data.email})`);
