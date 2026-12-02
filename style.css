@@ -360,3 +360,22 @@ dialog h3 { margin: 0 0 .75rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Přepínač jazyků ---------- */
+.nav-tools { display: flex; align-items: center; gap: .5rem; }
+.lang { display: inline-flex; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.lang button { min-width: 2.5rem; padding: 0 .5rem; font: 600 .75rem/1 var(--font); letter-spacing: .04em; color: var(--text); background: none; border: 0; border-radius: 999px; cursor: pointer; transition: background-color .2s, color .2s; }
+.lang button:hover { color: var(--head); }
+.lang button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.lang button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Důvěra: samotné logo pod úvodním textem ---------- */
+.trust-logo { margin-top: 2.5rem; }
+.trust-logo img { width: min(12rem, 60%); height: auto; }
+
+@media (min-width: 1041px) and (max-width: 1240px) { .nav { gap: 1rem; } }
+@media (max-width: 1040px) {
+  .nav-tools { margin-top: 1rem; }
+  .nav .nav-tools .theme-toggle { margin-top: 0; }
+}
+@media (max-width: 960px) { .trust-logo { display: none; } }
