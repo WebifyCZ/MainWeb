@@ -62,12 +62,23 @@ async function api(path, options = {}) {
 }
 
 function showLogin() {
+  $("#who").hidden = true;
   $("#login").hidden = false;
   $("#panel").hidden = true;
   $("#logout").hidden = true;
 }
 
+function loggedEmail() {
+  try {
+    const b64 = session.access.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(escape(atob(b64)))).email || "";
+  } catch (e) { return ""; }
+}
+
 function showPanel() {
+  const who = $("#who");
+  who.textContent = "Přihlášen: " + (loggedEmail() || "?");
+  who.hidden = false;
   $("#login").hidden = true;
   $("#panel").hidden = false;
   $("#logout").hidden = false;
