@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrace | WebifyCz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <header class="top">
+    <a class="brand" href="/" aria-label="WebifyCz, zpět na web">
+      <img class="on-light" src="mark-on-light.png" alt="" width="39" height="26">
+      <img class="on-dark" src="mark-on-dark.png" alt="" width="39" height="26">
+      <span>webify<b>cz</b> <small>administrace</small></span>
+    </a>
+    <button class="btn btn-ghost" type="button" id="logout" hidden>Odhlásit</button>
+  </header>
+
+  <main class="adm-wrap">
+    <section id="login" hidden>
+      <h1>Přihlášení</h1>
+      <form id="login-form" novalidate>
+        <div class="field wide">
+          <label for="l-email">E-mail</label>
+          <input id="l-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field wide">
+          <label for="l-pass">Heslo</label>
+          <input id="l-pass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit">Přihlásit se</button>
+        <p class="error" id="login-err" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="tabs" role="tablist" aria-label="Sekce administrace">
+        <button type="button" role="tab" id="tab-inq" aria-selected="true" aria-controls="inq">Poptávky <span class="count" id="c-inq"></span></button>
+        <button type="button" role="tab" id="tab-rev" aria-selected="false" aria-controls="rev">Recenze <span class="count" id="c-rev"></span></button>
+        <button type="button" class="reload" id="reload">Obnovit</button>
+      </div>
+      <p class="error" id="load-err" role="alert"></p>
+
+      <div id="inq" role="tabpanel" aria-labelledby="tab-inq">
+        <div class="filters" id="f-inq" role="group" aria-label="Filtr poptávek"></div>
+        <ul class="adm-list" id="l-inq"></ul>
+      </div>
+      <div id="rev" role="tabpanel" aria-labelledby="tab-rev" hidden>
+        <div class="filters" id="f-rev" role="group" aria-label="Filtr recenzí"></div>
+        <ul class="adm-list" id="l-rev"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js" defer></script>
+</body>
+</html>

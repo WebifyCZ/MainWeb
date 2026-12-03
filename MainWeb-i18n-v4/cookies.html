@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zásady cookies | WebifyCz</title>
+  <meta name="description" content="Jaké cookies a místní úložiště web WebifyCz používá a jak změnit svůj souhlas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://webifycz.eu/cookies.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script>
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="legal">
+    <a class="back" href="./">← Zpět na web</a>
+    <h1>Zásady cookies</h1>
+    <p class="legal-meta">Verze v2 · platné od 3. 12. 2026</p>
+    <p>Web nepoužívá reklamní cookies. Ukládá jen to, co potřebuje, a s vaším souhlasem načte externí obsah a měření návštěvnosti.</p>
+
+    <h2>Co ukládám ve vašem prohlížeči</h2>
+    <table>
+      <thead><tr><th>Název</th><th>Typ</th><th>Účel</th><th>Doba</th></tr></thead>
+      <tbody>
+        <tr><td><code>webify_consent</code></td><td>nezbytné (místní úložiště)</td><td>Pamatuje si vaši volbu v cookie liště a náhodný identifikátor návštěvníka pro záznam o souhlasu.</td><td>180 dní, poté se zeptám znovu.</td></tr>
+        <tr><td><code>theme</code></td><td>funkční (místní úložiště)</td><td>Pamatuje si světlý nebo tmavý režim. Ukládá se až poté, co přepínač sami použijete.</td><td>Do smazání v prohlížeči.</td></tr>
+      </tbody>
+    </table>
+    <p>Tyto položky jsou potřebné pro fungování služeb, které si na webu sami vyžádáte, proto k nim souhlas nepotřebuji.</p>
+
+    <h2>Externí obsah a měření návštěvnosti (jen s vaším souhlasem)</h2>
+    <table>
+      <thead><tr><th>Služba</th><th>K čemu slouží</th><th>Co se děje</th></tr></thead>
+      <tbody>
+        <tr><td>Google Tag Manager</td><td>Měření návštěvnosti webu.</td><td>Načte se skript ze serverů Googlu. Google získá vaši IP adresu a může ukládat vlastní data (například cookies). Načte se jen po souhlasu s měřením návštěvnosti; souhlas můžete kdykoli odvolat v nastavení cookies.</td></tr>
+        <tr><td>Featurable</td><td>Zobrazení recenzí z Googlu v sekci Důvěra a reference.</td><td>Načte se skript a obsah z jejích serverů. Služba získá vaši IP adresu a může ukládat vlastní data. Podrobnosti viz zásady služby Featurable.</td></tr>
+      </tbody>
+    </table>
+    <p>Bez vašeho souhlasu se nic z toho nenačte. Místo recenzí z Googlu uvidíte tlačítko. Náhledy realizací jsou uloženy přímo na tomto webu a souhlas nepotřebují.</p>
+
+    <h2>Jak souhlas změnit</h2>
+    <p>Kliknutím na „Nastavení cookies“ v patičce webu můžete volbu kdykoli změnit nebo odvolat. Odvolat se dá stejně snadno jako udělit. Úložiště můžete také smazat v nastavení prohlížeče.</p>
+    <p><button class="btn btn-ghost" type="button" id="open-consent">Otevřít nastavení</button></p>
+
+    <h2>Další informace</h2>
+    <p>Jak zpracovávám osobní údaje, najdete v <a href="ochrana-osobnich-udaju.html">Zásadách ochrany osobních údajů</a>.</p>
+  </main>
+  <footer class="foot">
+    <p>© 2026 David Mráz | WebifyCz · IČO 29893810</p>
+    <p class="foot-links"><a href="ochrana-osobnich-udaju.html">Ochrana údajů</a> <a href="cookies.html">Cookies</a> <a href="./">Úvod</a></p>
+  </footer>
+  <script>
+    document.getElementById("open-consent").addEventListener("click", function () { location.href = "index.html#nastaveni-cookies"; });
+  </script>
+</body>
+</html>

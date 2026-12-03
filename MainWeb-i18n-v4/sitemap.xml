@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://webifycz.eu/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://webifycz.eu/og-image.png</image:loc>
+      <image:title>WebifyCz – Tvorba webů, SEO a sociální sítě pro malé firmy</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://webifycz.eu/logo.png</image:loc>
+      <image:title>Logo WebifyCz</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://webifycz.eu/ochrana-osobnich-udaju.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://webifycz.eu/cookies.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
