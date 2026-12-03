@@ -2,7 +2,8 @@
 
 const SUPABASE_URL = "https://ajsqnufpavmggtobypcd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
-const POLICY_VERSION = "v1";
+const POLICY_VERSION = "v2";
+const GTM_ID = "GTM-MMNT48RV";
 const CONSENT_KEY = "webify_consent";
 const CONSENT_DAYS = 180;
 const WIDGET_SRC = "https://featurable.com/assets/bundle.js";
@@ -30,6 +31,8 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 let externalAllowed = false;
 let widgetLoaded = false;
+let analyticsAllowed = false;
+let gtmLoaded = false;
 const banner = $("#cookie-banner");
 const consentDialog = $("#cookie-dialog");
 
@@ -213,10 +216,10 @@ function readConsent() {
   }
 }
 
-function writeConsent(external, action) {
+function writeConsent(external, action, analytics) {
   let old = null;
   try { old = JSON.parse(localStorage.getItem(CONSENT_KEY)); } catch (e) {}
-  const record = { v: POLICY_VERSION, ts: Date.now(), external, vid: (old && old.vid) || newId() };
+  const record = { v: POLICY_VERSION, ts: Date.now(), external, analytics: Boolean(analytics), vid: (old && old.vid) || newId() };
   try { localStorage.setItem(CONSENT_KEY, JSON.stringify(record)); } catch (e) {}
   db("consent_logs", {
     method: "POST",
@@ -236,7 +239,20 @@ function loadWidget() {
   document.body.append(s);
 }
 
+function loadGtm() {
+  if (gtmLoaded) return;
+  gtmLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+  document.head.append(s);
+}
+
 function applyConsent(record) {
+  analyticsAllowed = Boolean(record && record.analytics);
+  if (analyticsAllowed) loadGtm();
   externalAllowed = Boolean(record && record.external);
   $("#reviews-gate").hidden = externalAllowed;
   const widget = $("[data-featurable-async]");
@@ -244,32 +260,34 @@ function applyConsent(record) {
   if (externalAllowed) loadWidget();
 }
 
-function choose(external, action) {
-  const was = externalAllowed;
-  const record = writeConsent(external, action);
+function choose(external, action, analytics) {
+  const withdrawn = (externalAllowed && !external) || (analyticsAllowed && !analytics);
+  const record = writeConsent(external, action, analytics);
   banner.hidden = true;
   if (consentDialog.open) consentDialog.close();
   applyConsent(record);
-  if (was && !external) location.reload();
+  if (withdrawn) location.reload();
 }
 
 function openConsentDialog() {
   $("#cd-external").checked = externalAllowed;
+  $("#cd-analytics").checked = analyticsAllowed;
   consentDialog.showModal();
 }
 
-$("#cookie-accept").addEventListener("click", () => choose(true, "accept_all"));
-$("#cookie-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cookie-accept").addEventListener("click", () => choose(true, "accept_all", true));
+$("#cookie-reject").addEventListener("click", () => choose(false, "reject_all", false));
 $("#cookie-settings").addEventListener("click", openConsentDialog);
-$("#cd-accept").addEventListener("click", () => choose(true, "accept_all"));
-$("#cd-reject").addEventListener("click", () => choose(false, "reject_all"));
+$("#cd-accept").addEventListener("click", () => choose(true, "accept_all", true));
+$("#cd-reject").addEventListener("click", () => choose(false, "reject_all", false));
 $("#cd-save").addEventListener("click", () => {
   const external = $("#cd-external").checked;
-  choose(external, external ? "custom" : "withdraw");
+  const analytics = $("#cd-analytics").checked;
+  choose(external, external || analytics ? "custom" : "withdraw", analytics);
 });
 $(".cd-close", consentDialog).addEventListener("click", () => consentDialog.close());
 $$("[data-open-consent]").forEach((b) => b.addEventListener("click", openConsentDialog));
-$$("[data-consent-grant]").forEach((b) => b.addEventListener("click", () => choose(true, "custom")));
+$$("[data-consent-grant]").forEach((b) => b.addEventListener("click", () => choose(true, "custom", analyticsAllowed)));
 
 async function loadReviews() {
   const list = $("#reviews");
