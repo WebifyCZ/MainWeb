@@ -8,22 +8,22 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --navy: #101828;
+  --navy: #101B2D;
   --blue: #4DB9FF;
-  --paper: #FBFBFC;
+  --paper: #F7F9FC;
   --ink: #222B38;
 
   --bg: var(--paper);
-  --surface: #F2F4F7;
+  --surface: #ffffff;
   --text: var(--ink);
   --head: var(--navy);
-  --soft: #566170;
+  --soft: #5F6A7A;
   --muted: #747E8D;           /* jen pro velké číslice a dekor, ne pro drobný text */
-  --line: #E3E7ED;
-  --accent: #1459D9;          /* text-safe blue on light backgrounds */
+  --line: #D5DDEA;
+  --accent: #0B6AAE;          /* text-safe blue on light backgrounds */
   --btn-bg: var(--navy);
   --btn-fg: #ffffff;
-  --btn-hover: #2A3650;
+  --btn-hover: #1B2D4A;
   --band: var(--navy);
   --band-text: #F2F6FB;
   --band-soft: #B6C4D8;
@@ -34,7 +34,7 @@
   --hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
   --pad: clamp(1.25rem, 5vw, 4rem);
   --max: 1200px;
-  --r: 10px;
+  --r: 4px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -71,7 +71,7 @@ img { max-width: 100%; height: auto; }
 :root[data-theme="dark"] .on-light { display: none; }
 
 /* ---------- Header ---------- */
-.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem max(var(--pad), calc((100% - var(--max)) / 2)); background: var(--bg); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem var(--pad); background: var(--bg); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; color: var(--head); }
 .brand b { color: var(--accent); font-weight: 600; }
 .brand img { width: auto; height: 24px; }
@@ -321,54 +321,6 @@ dialog h3 { margin: 0 0 .75rem; }
 .js .rv { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
 
-
-/* ---------- Redesign: klidný editoriál ---------- */
-h1, h2, h3 { font-weight: 700; }
-h2 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); letter-spacing: -.035em; line-height: 1.05; }
-.section { padding-block: clamp(4.5rem, 10vw, 8rem); }
-.head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.btn { border-radius: 999px; padding: .8rem 1.6rem; min-height: 48px; }
-.nav a.nav-cta { padding: .5rem 1.25rem; }
-.top { border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
-.hand, .hero::before, .contact::before, .collage .note, .svc .no, .pic::after { display: none; }
-/* hero: obří nadpis, pod ním pás realizací */
-.hero { border-bottom: 0; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
-.hero-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(3rem, 6vw, 5rem); }
-.hero-copy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: end; }
-.hero h1 { grid-column: 1 / -1; max-width: 12em; margin: 0; font-size: clamp(2.75rem, 8.2vw, 7rem); line-height: .98; letter-spacing: -.045em; }
-.hero .lead { grid-column: 1; margin: 0; max-width: 34rem; }
-.hero .actions { grid-column: 2; margin: 0; justify-content: flex-end; }
-.collage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding: 0; }
-.collage .t2, .collage .t4 { transform: none; }
-.collage .tile { border: 0; border-radius: 14px; }
-.collage .tile img { aspect-ratio: 4 / 5; object-position: top left; }
-/* služby bez falešného číslování */
-.svc li { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); padding: 2.25rem 0; }
-.svc h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.02em; }
-/* realizace: klidná mřížka místo schodů */
-.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) 2rem; }
-.gallery .g1 { grid-column: 1 / -1; }
-.gallery .g2, .gallery .g3, .gallery .g4, .gallery .g5 { grid-column: auto; margin-top: 0; }
-.gallery .g6 { grid-column: 1 / -1; align-self: start; padding-top: 2rem; border-top: 1px solid var(--line); }
-.pic { border: 0; border-radius: 14px; }
-.gallery li:hover .pic img, .pic:focus-visible img { transform: none; }
-.cap h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -.02em; }
-.cap .type { color: var(--soft); font-weight: 500; }
-/* proces: světlý, bez bodů na linii */
-.band:not(.contact) { --band: transparent; --band-text: var(--text); --band-soft: var(--soft); --band-line: var(--line); background: var(--bg); color: var(--text); }
-.band:not(.contact) h2, .band:not(.contact) h3 { color: var(--head); }
-.steps li::after { display: none; }
-.steps li::before { color: var(--accent); }
-.reviews li, .gate, .contact form { border-radius: 16px; }
-input, textarea, .chip span { border-radius: 10px; }
-.chip span { border-radius: 999px; }
-.contact h2 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); letter-spacing: -.04em; line-height: 1; }
-dialog, .cookie-banner { border-radius: 16px; }
-/* pohyb: jen jedno načtení hrdiny */
-.js .collage .tile, .js .collage .t2, .js .collage .t4 { animation: none; }
-.js .rv { opacity: 1; transform: none; transition: none; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 1040px) {
   .nav-toggle { display: block; }
@@ -409,36 +361,21 @@ dialog, .cookie-banner { border-radius: 16px; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-@media (max-width: 960px) {
-  .hero-copy { grid-template-columns: 1fr; }
-  .hero .lead, .hero .actions { grid-column: 1; justify-content: flex-start; }
-  .collage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .svc li { grid-template-columns: 1fr; }
-  .svc .desc { grid-column: auto; }
-  .gallery { grid-template-columns: 1fr; }
-}
-
 /* ---------- Přepínač jazyků ---------- */
-.tools { display: flex; align-items: center; gap: .5rem; }
-.lang { --i: 0; position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 40px; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
-.lang::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: 40px; border-radius: 6px; background: var(--btn-bg); transform: translateX(calc(var(--i) * 40px)); transition: transform .25s cubic-bezier(.3, .7, .2, 1); }
-.lang button { position: relative; z-index: 1; padding: 0; font: 600 .8125rem var(--font); letter-spacing: .03em; color: var(--head); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: color .2s; }
-.lang button[aria-pressed="true"] { color: var(--btn-fg); }
-.lang button:not([aria-pressed="true"]):hover { color: var(--accent); }
-.nav a.nav-cta { white-space: nowrap; }
-:lang(de) :is(h3, p, li, summary) { hyphens: auto; }
-@media (max-width: 1040px) {
-  .nav .tools { margin-top: 1rem; }
-  .nav .tools .theme-toggle { margin-top: 0; }
-}
+.nav-tools { display: flex; align-items: center; gap: .5rem; }
+.lang { display: inline-flex; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.lang button { min-width: 2.5rem; padding: 0 .5rem; font: 600 .75rem/1 var(--font); letter-spacing: .04em; color: var(--text); background: none; border: 0; border-radius: 999px; cursor: pointer; transition: background-color .2s, color .2s; }
+.lang button:hover { color: var(--head); }
+.lang button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.lang button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-/* ---------- Logo v sekci Důvěra a reference ---------- */
-.trust-main { position: sticky; top: 6.5rem; align-self: start; }
-.trust-main .trust-mark { display: block; width: min(100%, 20rem); height: auto; margin-top: clamp(2rem, 5vw, 4rem); }
-.trust-main .trust-mark.on-dark { display: none; }
-:root[data-theme="dark"] .trust-main .trust-mark.on-dark { display: block; }
-:root[data-theme="dark"] .trust-main .trust-mark.on-light { display: none; }
-@media (max-width: 960px) {
-  .trust-main { position: static; }
-  .trust-main .trust-mark { width: 9rem; margin-top: 1.5rem; }
+/* ---------- Důvěra: samotné logo pod úvodním textem ---------- */
+.trust-logo { margin-top: 2.5rem; }
+.trust-logo img { width: min(12rem, 60%); height: auto; }
+
+@media (min-width: 1041px) and (max-width: 1240px) { .nav { gap: 1rem; } }
+@media (max-width: 1040px) {
+  .nav-tools { margin-top: 1rem; }
+  .nav .nav-tools .theme-toggle { margin-top: 0; }
 }
+@media (max-width: 960px) { .trust-logo { display: none; } }

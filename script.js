@@ -34,76 +34,10 @@ const banner = $("#cookie-banner");
 const consentDialog = $("#cookie-dialog");
 
 
-/* ---------- Jazyky (CS / EN / DE) ----------
-   Čeština je přímo v HTML, takže se při startu uloží jako výchozí text.
-   Překlady EN a DE jsou v i18n.js. */
-const LANGS = ["cs", "en", "de"];
-const OG_LOCALE = { cs: "cs_CZ", en: "en_US", de: "de_DE" };
-let lang = "cs";
-const tl = (key, vars) => {
-  let str = (TR[lang] && TR[lang][key]) ?? TR.cs[key] ?? key;
-  if (vars) for (const k in vars) str = str.replaceAll("{" + k + "}", vars[k]);
-  return str;
-};
-const i18nItems = $$("[data-i18n], [data-i18n-html], [data-i18n-attr]").map((el) => ({
-  el,
-  text: el.hasAttribute("data-i18n") ? el.textContent : null,
-  html: el.hasAttribute("data-i18n-html") ? el.innerHTML : null,
-  attrs: (el.dataset.i18nAttr || "").split(";").filter(Boolean).map((p) => {
-    const [attr, key] = p.split(":");
-    return { attr, key, cs: el.getAttribute(attr) };
-  }),
-}));
-function translateDom() {
-  const tr = TR[lang] || {};
-  i18nItems.forEach(({ el, text, html, attrs }) => {
-    if (text !== null) el.textContent = lang === "cs" ? text : tr[el.dataset.i18n] ?? text;
-    if (html !== null) el.innerHTML = lang === "cs" ? html : tr[el.dataset.i18nHtml] ?? html;
-    attrs.forEach(({ attr, key, cs }) => {
-      const value = lang === "cs" ? cs : tr[key] ?? cs;
-      el.setAttribute(attr, value.replaceAll("{name}", el.dataset.name || ""));
-    });
-  });
-}
-const langBox = $(".lang");
-function setLang(next, persist) {
-  if (!LANGS.includes(next)) next = "cs";
-  lang = next;
-  document.documentElement.lang = lang;
-  const og = $('meta[property="og:locale"]');
-  if (og) og.setAttribute("content", OG_LOCALE[lang]);
-  translateDom();
-  langBox.style.setProperty("--i", LANGS.indexOf(lang));
-  $$("button[data-lang]", langBox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  applyTheme(document.documentElement.dataset.theme || "light");
-  setNav(nav.classList.contains("open"));
-  fields.forEach((f) => { if (f.getAttribute("aria-invalid") === "true") validateField(f); });
-  $$(".stars[data-rating]").forEach((el) => el.setAttribute("aria-label", tl("js.stars", { n: el.dataset.rating })));
-  const note = $(".empty-note");
-  if (note) note.textContent = tl("js.widgetFail");
-  if (persist) {
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-    const url = new URL(location.href);
-    if (lang === "cs") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang);
-    history.replaceState(null, "", url);
-  }
-}
-langBox.addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-lang]");
-  if (b && b.dataset.lang !== lang) setLang(b.dataset.lang, true);
-});
-function initLang() {
-  let l = new URLSearchParams(location.search).get("lang");
-  if (!LANGS.includes(l)) {
-    try { l = localStorage.getItem("lang"); } catch (e) { l = null; }
-  }
-  setLang(LANGS.includes(l) ? l : "cs", false);
-}
-
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeBtn.setAttribute("aria-label", tl(theme === "dark" ? "js.toLight" : "js.toDark"));
+  themeBtn.setAttribute("aria-label", t(theme === "dark" ? "js.themeLight" : "js.themeDark"));
 }
 function initTheme() {
   let saved = null;
@@ -121,7 +55,7 @@ const nav = $("#nav");
 function setNav(open) {
   nav.classList.toggle("open", open);
   navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", tl(open ? "js.navClose" : "js.navOpen"));
+  navToggle.setAttribute("aria-label", t(open ? "js.navClose" : "js.navOpen"));
   document.body.classList.toggle("nav-open", open);
 }
 navToggle.addEventListener("click", () => setNav(!nav.classList.contains("open")));
@@ -158,10 +92,10 @@ if (!calm && "IntersectionObserver" in window) {
 
 const form = $("#form");
 const rules = {
-  name: (v) => (v.trim().length >= 2 ? "" : tl("js.errName")),
-  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : tl("js.errEmail")),
-  msg: (v) => (v.trim().length >= 10 ? "" : tl("js.errMsg")),
-  phone: (v) => (!v.trim() || /^[+\d][\d\s()+-]{6,}$/.test(v.trim()) ? "" : tl("js.errPhone")),
+  name: (v) => (v.trim().length >= 2 ? "" : t("js.errName")),
+  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : t("js.errEmail")),
+  msg: (v) => (v.trim().length >= 10 ? "" : t("js.errMsg")),
+  phone: (v) => (!v.trim() || /^[+\d][\d\s()+-]{6,}$/.test(v.trim()) ? "" : t("js.errPhone")),
 };
 
 document.addEventListener("click", (e) => {
@@ -205,14 +139,14 @@ async function sendForm(ok) {
   const btn = $("button[type=submit]", form);
   const raw = Object.fromEntries(new FormData(form));
   const services = $$("input[name=service]:checked", form).map((i) => i.value);
-  const extra = [services.length ? "Zájem o: " + services.join(", ") : "", raw.phone ? "Telefon: " + raw.phone : "", "Jazyk webu: " + lang.toUpperCase() + " (odpovědět " + TR[lang]["js.langName"] + ")"].filter(Boolean).join("\n");
+  const extra = [services.length ? "Zájem o: " + services.join(", ") : "", raw.phone ? "Telefon: " + raw.phone : "", getLang() !== "cs" ? "Jazyk webu: " + getLang().toUpperCase() : ""].filter(Boolean).join("\n");
   const data = { name: raw.name, email: raw.email, message: raw.msg + (extra ? "\n\n" + extra : "") };
   if (raw.botcheck) {
-    ok.textContent = tl("js.formBot");
+    ok.textContent = t("js.sentBot");
     return;
   }
   btn.disabled = true;
-  ok.textContent = tl("js.sending");
+  ok.textContent = t("js.sending");
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
   const toDatabase = db("inquiries", {
@@ -240,15 +174,15 @@ async function sendForm(ok) {
   clearTimeout(timer);
   btn.disabled = false;
   if (results.some((r) => r.status === "fulfilled" && r.value === true)) {
-    ok.textContent = tl("js.formOk");
+    ok.textContent = t("js.sentOk");
     form.reset();
     fields.forEach((f) => f.setAttribute("aria-invalid", "false"));
   } else {
     ok.innerHTML = "";
-    ok.append(tl("js.formFail"));
+    ok.append(t("js.sendFail"));
     const a = document.createElement("a");
     a.href = mailFallback(data);
-    a.textContent = tl("js.formFailLink");
+    a.textContent = t("js.mailLink");
     ok.append(a, ".");
   }
 }
@@ -261,7 +195,7 @@ if (reviewsWidget) {
       reviewsWidget.innerHTML = "";
       const note = document.createElement("p");
       note.className = "empty-note";
-      note.textContent = tl("js.widgetFail");
+      note.textContent = t("js.widgetFail");
       reviewsWidget.append(note);
     }
   });
@@ -351,7 +285,7 @@ async function loadReviews() {
       const stars = $(".stars", li);
       stars.textContent = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
       stars.dataset.rating = r.rating;
-      stars.setAttribute("aria-label", tl("js.stars", { n: r.rating }));
+      stars.setAttribute("aria-label", t("js.stars", { n: r.rating }));
       $("blockquote", li).textContent = r.body;
       $("cite", li).textContent = r.author_name;
       list.append(li);
@@ -367,34 +301,43 @@ reviewForm.addEventListener("submit", async (e) => {
   const fd = new FormData(reviewForm);
   const msg = $("#review-msg");
   if (fd.get("botcheck")) {
-    msg.textContent = tl("js.rvBot");
+    msg.textContent = t("js.revBot");
     return;
   }
   const author = String(fd.get("author") || "").trim();
   const body = String(fd.get("body") || "").trim();
   const rating = Number(fd.get("rating"));
   if (author.length < 2 || body.length < 10 || !rating || !fd.get("consent")) {
-    msg.textContent = tl("js.rvInvalid");
+    msg.textContent = t("js.revInvalid");
     return;
   }
   const btn = $("button[type=submit]", reviewForm);
   btn.disabled = true;
-  msg.textContent = tl("js.sending");
+  msg.textContent = t("js.sending");
   try {
     const res = await db("reviews", { method: "POST", body: JSON.stringify({ author_name: author, rating, body, publish_consent: true }) });
     if (!res.ok) throw new Error(res.status);
-    msg.textContent = tl("js.rvOk");
+    msg.textContent = t("js.revOk");
     reviewForm.reset();
   } catch (err) {
-    msg.textContent = tl("js.rvFail");
+    msg.textContent = t("js.revFail");
   } finally {
     btn.disabled = false;
   }
 });
 
+document.addEventListener("langchange", () => {
+  applyTheme(document.documentElement.dataset.theme);
+  setNav(nav.classList.contains("open"));
+  $$(".stars[data-rating]").forEach((el) => el.setAttribute("aria-label", t("js.stars", { n: el.dataset.rating })));
+  $$(".error").forEach((el) => { el.textContent = ""; });
+  $$("input[aria-invalid]", form).forEach((i) => i.setAttribute("aria-invalid", "false"));
+  $("#ok").textContent = "";
+  $("#review-msg").textContent = "";
+});
+
 $("#year").textContent = new Date().getFullYear();
 initTheme();
-initLang();
 const savedConsent = readConsent();
 applyConsent(savedConsent);
 banner.hidden = Boolean(savedConsent);

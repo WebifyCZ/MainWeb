@@ -13,11 +13,3 @@
 ## Náhledy realizací (`img/projekty/`)
 Náhledy jsou soubory přímo na tomto webu, takže se zobrazují bez souhlasu s cookies. Pro každý projekt jsou dvě velikosti: `<název>.jpg` (1600×1000) a `<název>-sm.jpg` (800×500). Názvy: `krok-ven`, `stepanek-autoservis`, `meloan-credit`, `vextrobau`, `ah-terapie`.
 Nový snímek: ořízněte na poměr 16:10, uložte jako JPG (do cca 200 kB) a přidejte položku do `<ul class="gallery">` v `index.html`.
-
-## Jazyky (CS / EN / DE)
-
-- Čeština je přímo v `index.html`, překlady EN a DE jsou v `i18n.js`.
-- Přeložitelné prvky mají `data-i18n="klic"` (text), `data-i18n-html="klic"` (text s odkazem) nebo `data-i18n-attr="atribut:klic"`.
-- Nový text: přidej klíč do `en` i `de` v `i18n.js` a `data-i18n` do HTML. Hlášky ve `script.js` mají klíče `js.*` (včetně češtiny).
-- Zvolený jazyk se pamatuje v `localStorage` (`lang`), jde i odkazem: `?lang=en`, `?lang=de`.
-- Právní stránky (`cookies.html`, `ochrana-osobnich-udaju.html`) zůstávají jen česky.

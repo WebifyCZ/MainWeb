@@ -26,12 +26,7 @@ async function authCall(grant, body) {
     body: JSON.stringify(body),
   });
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const e = new Error(json.error_description || json.msg || String(res.status));
-    e.code = json.error_code || json.error || "";
-    e.status = res.status;
-    throw e;
-  }
+  if (!res.ok) throw new Error(json.error_description || json.msg || String(res.status));
   return { access: json.access_token, refresh: json.refresh_token, exp: Date.now() + (json.expires_in - 30) * 1000 };
 }
 
@@ -62,23 +57,12 @@ async function api(path, options = {}) {
 }
 
 function showLogin() {
-  $("#who").hidden = true;
   $("#login").hidden = false;
   $("#panel").hidden = true;
   $("#logout").hidden = true;
 }
 
-function loggedEmail() {
-  try {
-    const b64 = session.access.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    return JSON.parse(decodeURIComponent(escape(atob(b64)))).email || "";
-  } catch (e) { return ""; }
-}
-
 function showPanel() {
-  const who = $("#who");
-  who.textContent = "Přihlášen: " + (loggedEmail() || "?");
-  who.hidden = false;
   $("#login").hidden = true;
   $("#panel").hidden = false;
   $("#logout").hidden = false;
@@ -96,15 +80,7 @@ $("#login-form").addEventListener("submit", async (e) => {
     showPanel();
     await loadAll();
   } catch (ex) {
-    const code = String(ex.code || "");
-    const reasons = {
-      invalid_credentials: "Špatný e-mail nebo heslo (v Supabase lze heslo uživateli nastavit znovu).",
-      email_not_confirmed: "E-mail uživatele není potvrzený. V Supabase otevřete Authentication → Users a uživatele potvrďte (Confirm user).",
-      user_banned: "Uživatel je v Supabase zablokovaný.",
-      over_request_rate_limit: "Příliš mnoho pokusů, zkuste to za chvíli.",
-      email_provider_disabled: "Přihlášení e-mailem a heslem je v Supabase vypnuté (Authentication → Sign In / Providers → Email).",
-    };
-    err.textContent = "Přihlášení se nepovedlo. " + (reasons[code] || ("Zkontrolujte e-mail a heslo. (" + (code || ex.status || ex.message) + ")"));
+    err.textContent = "Přihlášení se nepovedlo. Zkontrolujte e-mail a heslo.";
   } finally {
     btn.disabled = false;
   }
@@ -129,8 +105,8 @@ async function loadAll() {
   } catch (ex) {
     if (!session) return;
     err.textContent = ex.status === 401 || ex.status === 403 || /permission|policy/i.test(ex.message)
-      ? "Přístup odmítnut (" + ex.status + "). Váš e-mail není v pravidlech v Supabase. Spusťte znovu supabase/admin.sql s e-maily všech správců."
-      : "Data se nepodařilo načíst (" + (ex.status || ex.message) + "). Zkuste Obnovit.";
+      ? "Přístup odmítnut. Spustili jste v Supabase soubor supabase/admin.sql se svým e-mailem?"
+      : "Data se nepodařilo načíst. Zkuste Obnovit.";
   }
 }
 
