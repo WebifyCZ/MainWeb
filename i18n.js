@@ -23,8 +23,6 @@ window.TR = {
     "js.rvFail": "Recenzi se nepodařilo odeslat. Zkuste to prosím později.",
     "js.stars": "{n} z 5 hvězdiček",
     "js.widgetFail": "Recenze se teď nepodařilo načíst. Můžete být první, kdo napíše novou.",
-    "ct.copy": "Kopírovat",
-    "js.copied": "Zkopírováno ✓",
     "js.langName": "česky"
   },
   en: {
@@ -54,8 +52,7 @@ window.TR = {
     "nav.process": "How we work",
     "nav.contact": "Contact",
     "cta.inquiry": "Request a quote",
-    "hero.title": "A digital presence <span class=\"dim\">that moves your business forward.</span>",
-    "hero.hint": "Drag the windows around, toss them if you like.",
+    "hero.title": "A digital presence that moves your business forward.",
     "hero.lead": "We design and build modern websites and e-shops that help brands grow, reach customers and build a strong online presence.",
     "hero.projects": "See our projects",
     "svc.title": "Services",
@@ -163,9 +160,6 @@ window.TR = {
     "js.rvFail": "Your review could not be sent. Please try again later.",
     "js.stars": "{n} out of 5 stars",
     "js.widgetFail": "Reviews couldn't be loaded right now. You could be the first to write a new one.",
-    "ct.copy": "Copy",
-    "foot.thanks": "Thanks for reading all the way down.",
-    "js.copied": "Copied ✓",
     "js.langName": "in English"
   },
   de: {
@@ -195,8 +189,7 @@ window.TR = {
     "nav.process": "Ablauf",
     "nav.contact": "Kontakt",
     "cta.inquiry": "Unverbindlich anfragen",
-    "hero.title": "Ein Webauftritt, <span class=\"dim\">der Ihr Unternehmen voranbringt.</span>",
-    "hero.hint": "Ziehen Sie die Fenster herum, werfen Sie sie ruhig.",
+    "hero.title": "Ein Webauftritt, der Ihr Unternehmen voranbringt.",
     "hero.lead": "Wir entwerfen und entwickeln moderne Websites und Onlineshops, die Marken beim Wachsen helfen, Kunden erreichen und einen starken Online-Auftritt aufbauen.",
     "hero.projects": "Unsere Projekte ansehen",
     "svc.title": "Leistungen",
@@ -304,9 +297,6 @@ window.TR = {
     "js.rvFail": "Die Bewertung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
     "js.stars": "{n} von 5 Sternen",
     "js.widgetFail": "Die Bewertungen konnten gerade nicht geladen werden. Sie können gern die erste Bewertung schreiben.",
-    "ct.copy": "Kopieren",
-    "foot.thanks": "Danke, dass Sie bis hierher gelesen haben.",
-    "js.copied": "Kopiert ✓",
     "js.langName": "auf Deutsch"
   }
 };

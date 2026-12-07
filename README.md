@@ -17,14 +17,7 @@ Nový snímek: ořízněte na poměr 16:10, uložte jako JPG (do cca 200 kB) a p
 ## Jazyky (CS / EN / DE)
 
 - Čeština je přímo v `index.html`, překlady EN a DE jsou v `i18n.js`.
-- Každý přeložitelný prvek má `data-i18n="klic"` (text), `data-i18n-html="klic"` (text s odkazem) nebo `data-i18n-attr="atribut:klic"`.
+- Přeložitelné prvky mají `data-i18n="klic"` (text), `data-i18n-html="klic"` (text s odkazem) nebo `data-i18n-attr="atribut:klic"`.
 - Nový text: přidej klíč do `en` i `de` v `i18n.js` a `data-i18n` do HTML. Hlášky ve `script.js` mají klíče `js.*` (včetně češtiny).
 - Zvolený jazyk se pamatuje v `localStorage` (`lang`), jde i odkazem: `?lang=en`, `?lang=de`.
 - Právní stránky (`cookies.html`, `ochrana-osobnich-udaju.html`) zůstávají jen česky.
-
-## Vzhled (tmavý)
-
-- Tmavý režim je výchozí, světlý jde přepnout tlačítkem v hlavičce.
-- Hero: okna realizací se dají chytit a hodit (`script.js`, funkce `heroWindows`), před kurzorem uhýbají. Při `prefers-reduced-motion` je pohyb vypnutý.
-- Běžící pás s názvy projektů je v `index.html` (`.marquee`), při najetí myší se zastaví.
-- Karty služeb mají světlo pod kurzorem, e-mail v kontaktu jde zkopírovat jedním klikem.

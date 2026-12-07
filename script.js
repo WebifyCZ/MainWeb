@@ -108,7 +108,7 @@ function applyTheme(theme) {
 function initTheme() {
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
-  applyTheme(saved || "dark");
+  applyTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 }
 themeBtn.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -127,7 +127,7 @@ function setNav(open) {
 navToggle.addEventListener("click", () => setNav(!nav.classList.contains("open")));
 nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
-matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) setNav(false); });
+matchMedia("(min-width: 1041px)").addEventListener("change", (e) => { if (e.matches) setNav(false); });
 
 const navLinks = $$(".nav a:not(.nav-cta)");
 const sectionObserver = new IntersectionObserver((entries) => {
@@ -141,6 +141,20 @@ const sectionObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "-40% 0px -55% 0px" });
 $$("main section[id]").forEach((s) => sectionObserver.observe(s));
+
+// Plynulé objevení prvků při vstupu do viewportu (jen pokud nemá uživatel vypnuté animace).
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealables = $$("[data-reveal]");
+if (!calm && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+      entry.target.classList.add("in");
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  revealables.forEach((el) => { el.classList.add("rv"); io.observe(el); });
+}
 
 const form = $("#form");
 const rules = {
@@ -379,109 +393,6 @@ reviewForm.addEventListener("submit", async (e) => {
 });
 
 $("#year").textContent = new Date().getFullYear();
-
-/* ---------- Hero: okna se dají chytit a hodit, před kurzorem uhýbají ---------- */
-(function heroWindows() {
-  const stage = $(".stage");
-  if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const wins = $$(".win", stage).map((el) => ({ el, x: 0, y: 0, vx: 0, vy: 0, drag: null }));
-  let px = -1e4, py = -1e4, raf = 0, z = 10;
-
-  function step() {
-    let active = false;
-    for (const w of wins) {
-      if (!w.drag) {
-        // pružina zpět na místo + odpuzování od kurzoru
-        w.vx += -w.x * 0.04;
-        w.vy += -w.y * 0.04;
-        const r = w.el.getBoundingClientRect();
-        const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py;
-        const dist = Math.hypot(dx, dy), reach = 200;
-        if (dist < reach && dist > 1) {
-          const f = Math.pow(1 - dist / reach, 2) * 2.2;
-          w.vx += (dx / dist) * f;
-          w.vy += (dy / dist) * f;
-        }
-        w.vx *= 0.88;
-        w.vy *= 0.88;
-        w.x = clamp(w.x + w.vx, -700, 700);
-        w.y = clamp(w.y + w.vy, -400, 400);
-      }
-      const tilt = clamp(w.vx * 0.5, -7, 7);
-      w.el.style.transform = `translate3d(${w.x.toFixed(1)}px, ${w.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-      if (w.drag || Math.abs(w.x) + Math.abs(w.y) + Math.abs(w.vx) + Math.abs(w.vy) > 0.08) active = true;
-    }
-    raf = active || px > -1e3 ? requestAnimationFrame(step) : 0;
-  }
-  const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
-
-  stage.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    px = e.clientX; py = e.clientY; wake();
-  });
-  stage.addEventListener("pointerleave", () => { px = py = -1e4; });
-
-  wins.forEach((w) => {
-    const { el } = w;
-    el.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      el.setPointerCapture(e.pointerId);
-      el.classList.add("grabbing");
-      el.style.zIndex = ++z;
-      w.drag = { ox: w.x - e.clientX, oy: w.y - e.clientY, lx: e.clientX, ly: e.clientY };
-      w.vx = w.vy = 0;
-      wake();
-    });
-    el.addEventListener("pointermove", (e) => {
-      if (!w.drag) return;
-      w.vx = (e.clientX - w.drag.lx) * 0.9;
-      w.vy = (e.clientY - w.drag.ly) * 0.9;
-      w.drag.lx = e.clientX; w.drag.ly = e.clientY;
-      w.x = clamp(e.clientX + w.drag.ox, -700, 700);
-      w.y = clamp(e.clientY + w.drag.oy, -400, 400);
-    });
-    const release = () => { w.drag = null; el.classList.remove("grabbing"); wake(); };
-    el.addEventListener("pointerup", release);
-    el.addEventListener("pointercancel", release);
-  });
-})();
-
-/* světlo pod kurzorem na kartách a v hero */
-document.addEventListener("pointermove", (e) => {
-  const card = e.target.closest && e.target.closest(".card");
-  if (card) {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", e.clientX - r.left + "px");
-    card.style.setProperty("--my", e.clientY - r.top + "px");
-  }
-  const hero = e.target.closest && e.target.closest(".hero");
-  if (hero) {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", e.clientX - r.left + "px");
-    hero.style.setProperty("--my", e.clientY - r.top + "px");
-  }
-});
-
-/* kopírování e-mailu jedním klikem */
-document.addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-copy]");
-  if (!btn) return;
-  const text = btn.dataset.copy;
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch (err) {
-    const tmp = document.createElement("textarea");
-    tmp.value = text; tmp.style.position = "fixed"; tmp.style.opacity = "0";
-    document.body.appendChild(tmp); tmp.select();
-    try { document.execCommand("copy"); } catch (e2) {}
-    tmp.remove();
-  }
-  btn.textContent = tl("js.copied");
-  clearTimeout(btn._t);
-  btn._t = setTimeout(() => { btn.textContent = tl("ct.copy"); }, 1800);
-});
-
 initTheme();
 initLang();
 const savedConsent = readConsent();
