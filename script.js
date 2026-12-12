@@ -63,7 +63,7 @@ nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
 matchMedia("(min-width: 1041px)").addEventListener("change", (e) => { if (e.matches) setNav(false); });
 
-const navLinks = $$(".nav a:not(.nav-cta)");
+const navLinks = $$(".nav > a:not(.nav-cta)");
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
