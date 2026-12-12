@@ -4,6 +4,16 @@
 (function () {
   var DICT = {
  "cs": {
+  "hero.role": "Webdesign, e-shopy, SEO",
+  "facts.1": "živých realizací, každou si můžete otevřít",
+  "facts.2": "jazyky webu: čeština, angličtina, němčina",
+  "facts.3": "analytických ani reklamních cookies",
+  "tab.label": "Filtr realizací",
+  "tab.all": "Vše",
+  "tab.shop": "E-shopy",
+  "tab.admin": "S administrací",
+  "tab.multi": "Vícejazyčné",
+  "foot.top": "Zpět nahoru",
   "skip": "Přeskočit na obsah",
   "cookie.title": "Cookies a externí obsah",
   "cookie.text": "Web používá jen nezbytné ukládání dat (volba souhlasu, tmavý režim). S vaším souhlasem navíc načte recenze z Googlu (služba Featurable). Náhledy realizací jsou přímo na tomto webu a souhlas nevyžadují. Žádná analytika ani reklama. <a href=\"cookies.html\">Více o cookies</a>",
@@ -22,15 +32,15 @@
   "nav.process": "Proces spolupráce",
   "nav.reviews": "Recenze",
   "nav.contact": "Kontakt",
-  "hero.h1": "Digitální prezentace, která posouvá firmy dál.",
-  "hero.lead": "Navrhujeme a vytváříme moderní webové stránky a e-shopy, které pomáhají značkám růst, oslovovat zákazníky a budovat silnou online prezentaci.",
+  "hero.h1": "Web, ze kterého se vám zákazník ozve.",
+  "hero.lead": "Navrhujeme a stavíme firemní weby a e-shopy pro malé firmy a živnostníky. Od první konzultace po spuštění i dlouhodobou správu.",
   "hero.cta1": "Prohlédnout naše realizace",
   "hero.note": "naše realizace",
   "cta.inquiry": "Nezávazná poptávka",
   "svc.lead": "Web má srozumitelně říct, co děláte, a usnadnit zákazníkovi, aby se vám ozval nebo u vás nakoupil.",
   "svc1.t": "Tvorba webových stránek",
   "svc1.p": "Prezentační weby na míru, které srozumitelně vysvětlí, co děláte, a vedou návštěvníka k poptávce. Rychlé, přehledné a pohodlné na mobilu i na počítači.",
-  "svc2.t": "E-commerce řešení",
+  "svc2.t": "E-shopy na míru",
   "svc2.p": "E-shopy připravené pro online prodej: přehledný katalog, jednoduchá objednávka a administrace, ve které se vyznáte.",
   "svc3.t": "Redesign webů",
   "svc3.p": "Zastaralý web dostane moderní vzhled, jasnější strukturu a rychlejší načítání, aby zákazníkům dělal dobrou službu.",
@@ -148,13 +158,24 @@
   "js.revInvalid": "Vyplňte hodnocení, jméno a text recenze (alespoň 10 znaků) a potvrďte souhlas se zveřejněním.",
   "js.revOk": "Díky! Recenze se na webu objeví po schválení.",
   "js.revFail": "Recenzi se nepodařilo odeslat. Zkuste to prosím později.",
-  "meta.title": "Tvorba webů na míru, SEO a správa sítí pro malé firmy | WebifyCz",
-  "meta.desc": "Tvorba a redesign webových stránek, e-shopy na míru, SEO optimalizace a správa sociálních sítí pro malé firmy a živnostníky. Rychlý web bez zbytečností. Nezávazná poptávka.",
+  "meta.title": "Tvorba webových stránek a e-shopů na míru | WebifyCz",
+  "meta.desc": "Tvorba webových stránek, e-shopů na míru a SEO pro malé firmy a živnostníky. Návrh, vývoj i správa webu. Prohlédněte si realizace, poptávka je nezávazná.",
   "meta.ogdesc": "Tvorba a redesign webových stránek, e-shopy na míru, SEO optimalizace a správa sociálních sítí pro malé firmy a živnostníky. Nezávazná poptávka.",
-  "meta.ogalt": "WebifyCz – Tvorba webů, SEO a sociální sítě pro malé firmy",
-  "svc.also": "Dále zajišťujeme správu sociálních sítí (příspěvky, Reels, TikTok) a <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">cílenou online reklamu</a>."
+  "meta.ogalt": "WebifyCz – tvorba webových stránek a e-shopů pro malé firmy",
+  "svc.also": "Dále zajišťujeme správu sociálních sítí (příspěvky, Reels, TikTok) a <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">cílenou online reklamu</a>.",
+  "svc.more": "Podrobnosti"
  },
  "en": {
+  "hero.role": "Web design, online shops, SEO",
+  "facts.1": "live projects you can open and try",
+  "facts.2": "site languages: Czech, English, German",
+  "facts.3": "analytics or advertising cookies",
+  "tab.label": "Filter projects",
+  "tab.all": "All",
+  "tab.shop": "Online shops",
+  "tab.admin": "With admin",
+  "tab.multi": "Multilingual",
+  "foot.top": "Back to top",
   "skip": "Skip to content",
   "cookie.title": "Cookies and external content",
   "cookie.text": "This website only stores what is strictly necessary (your consent choice and dark mode). With your consent it also loads Google reviews (via Featurable). Project previews are hosted on this site and need no consent. No analytics, no ads. <a href=\"cookies.html\">More about cookies</a>",
@@ -173,8 +194,8 @@
   "nav.process": "How we work",
   "nav.reviews": "Reviews",
   "nav.contact": "Contact",
-  "hero.h1": "A digital presence that moves businesses forward.",
-  "hero.lead": "We design and build modern websites and online shops that help brands grow, reach customers and build a strong online presence.",
+  "hero.h1": "A website your customers actually contact you from.",
+  "hero.lead": "We design and build company websites and online shops for small businesses and sole traders, from the first call to launch and long-term care.",
   "hero.cta1": "See our projects",
   "hero.note": "our work",
   "cta.inquiry": "No-obligation inquiry",
@@ -299,13 +320,24 @@
   "js.revInvalid": "Please give a rating, your name and the review text (at least 10 characters), and confirm your consent to publish.",
   "js.revOk": "Thanks! Your review will appear on the site after approval.",
   "js.revFail": "Your review could not be sent. Please try again later.",
-  "meta.title": "Custom websites, SEO and social media for small businesses | WebifyCz",
-  "meta.desc": "Website design and redesign, custom online shops, SEO optimisation and social media management for small businesses and sole traders. A fast website without the fluff. No-obligation inquiry.",
+  "meta.title": "Websites and online shops for small businesses | WebifyCz",
+  "meta.desc": "Custom company websites and online shops for small businesses and sole traders: design, build, SEO and care. See our work and send a no-obligation inquiry.",
   "meta.ogdesc": "Website design and redesign, custom online shops, SEO optimisation and social media management for small businesses and sole traders. No-obligation inquiry.",
-  "meta.ogalt": "WebifyCz – websites, SEO and social media for small businesses",
-  "svc.also": "We also manage social media (posts, Reels, TikTok) and <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">targeted online advertising</a>."
+  "meta.ogalt": "WebifyCz – websites and online shops for small businesses",
+  "svc.also": "We also manage social media (posts, Reels, TikTok) and <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">targeted online advertising</a>.",
+  "svc.more": "Details"
  },
  "de": {
+  "hero.role": "Webdesign, Onlineshops, SEO",
+  "facts.1": "Live-Projekte, die Sie öffnen und ausprobieren können",
+  "facts.2": "Sprachen dieser Website: Tschechisch, Englisch, Deutsch",
+  "facts.3": "Analyse- oder Werbe-Cookies",
+  "tab.label": "Projekte filtern",
+  "tab.all": "Alle",
+  "tab.shop": "Onlineshops",
+  "tab.admin": "Mit Verwaltung",
+  "tab.multi": "Mehrsprachig",
+  "foot.top": "Nach oben",
   "skip": "Zum Inhalt springen",
   "cookie.title": "Cookies und externe Inhalte",
   "cookie.text": "Diese Website speichert nur das Notwendigste (Ihre Einwilligungswahl, Dunkelmodus). Mit Ihrer Einwilligung lädt sie zusätzlich Google-Bewertungen (über den Dienst Featurable). Die Projektvorschauen liegen direkt auf dieser Website und erfordern keine Einwilligung. Keine Analyse, keine Werbung. <a href=\"cookies.html\">Mehr zu Cookies</a>",
@@ -324,8 +356,8 @@
   "nav.process": "Zusammenarbeit",
   "nav.reviews": "Bewertungen",
   "nav.contact": "Kontakt",
-  "hero.h1": "Ein digitaler Auftritt, der Unternehmen weiterbringt.",
-  "hero.lead": "Wir entwerfen und erstellen moderne Websites und Onlineshops, die Marken beim Wachsen helfen, Kunden erreichen und einen starken Online-Auftritt aufbauen.",
+  "hero.h1": "Eine Website, über die sich Ihre Kunden wirklich melden.",
+  "hero.lead": "Wir gestalten und bauen Firmenwebsites und Onlineshops für kleine Unternehmen und Selbstständige, vom ersten Gespräch bis zum Start und zur laufenden Betreuung.",
   "hero.cta1": "Unsere Projekte ansehen",
   "hero.note": "unsere Projekte",
   "cta.inquiry": "Unverbindliche Anfrage",
@@ -450,11 +482,12 @@
   "js.revInvalid": "Bitte geben Sie eine Bewertung, Ihren Namen und den Text (mindestens 10 Zeichen) an und bestätigen Sie die Einwilligung zur Veröffentlichung.",
   "js.revOk": "Danke! Ihre Bewertung erscheint nach der Freigabe auf der Website.",
   "js.revFail": "Die Bewertung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
-  "meta.title": "Websites nach Maß, SEO und Social Media für kleine Unternehmen | WebifyCz",
-  "meta.desc": "Erstellung und Relaunch von Websites, individuelle Onlineshops, SEO-Optimierung und Social-Media-Betreuung für kleine Unternehmen und Selbstständige. Schnelle Website ohne Schnickschnack. Unverbindliche Anfrage.",
+  "meta.title": "Websites und Onlineshops für kleine Unternehmen | WebifyCz",
+  "meta.desc": "Firmenwebsites und Onlineshops nach Maß für kleine Unternehmen und Selbstständige: Gestaltung, Umsetzung, SEO und Betreuung. Unverbindlich anfragen.",
   "meta.ogdesc": "Erstellung und Relaunch von Websites, individuelle Onlineshops, SEO-Optimierung und Social-Media-Betreuung für kleine Unternehmen und Selbstständige. Unverbindliche Anfrage.",
-  "meta.ogalt": "WebifyCz – Websites, SEO und Social Media für kleine Unternehmen",
-  "svc.also": "Außerdem übernehmen wir die Betreuung Ihrer Social-Media-Kanäle (Beiträge, Reels, TikTok) und <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">gezielte Online-Werbung</a>."
+  "meta.ogalt": "WebifyCz – Websites und Onlineshops für kleine Unternehmen",
+  "svc.also": "Außerdem übernehmen wir die Betreuung Ihrer Social-Media-Kanäle (Beiträge, Reels, TikTok) und <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">gezielte Online-Werbung</a>.",
+  "svc.more": "Details"
  }
 };
   var LANGS = ["cs", "en", "de"];
@@ -468,6 +501,8 @@
   }
 
   function readLang() {
+    var pageLang = document.documentElement.getAttribute("data-locale-page") !== null ? document.documentElement.lang : null;
+    if (LANGS.indexOf(pageLang) > -1) return pageLang;
     var q = null, saved = null;
     try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
     try { saved = localStorage.getItem("lang"); } catch (e) {}
@@ -505,6 +540,7 @@
   window.getLang = function () { return lang; };
 
   document.addEventListener("DOMContentLoaded", function () {
+    if (document.documentElement.getAttribute("data-locale-page") !== null) return; /* jazyková verze je předpřipravená, přepínač jsou běžné odkazy */
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
     });

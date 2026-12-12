@@ -343,3 +343,11 @@ applyConsent(savedConsent);
 banner.hidden = Boolean(savedConsent);
 loadReviews();
 if (location.hash === "#nastaveni-cookies") openConsentDialog();
+
+// Filtr realizací
+const tabButtons = $$(".tab");
+tabButtons.forEach((b) => b.addEventListener("click", () => {
+  const f = b.dataset.filter;
+  tabButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  $$("#gallery > li[data-cat]").forEach((li) => { li.hidden = f !== "all" && !li.dataset.cat.split(" ").includes(f); });
+}));

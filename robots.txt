@@ -1,5 +1,18 @@
+# WebifyCz robots.txt
+# Markdown map of all public pages: https://webifycz.eu/sitemap.md  |  LLM guide: https://webifycz.eu/llms.txt
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /admin.html
+
+# Search engines and AI assistants may read and cite this site.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://webifycz.eu/sitemap.xml

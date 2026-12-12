@@ -1,0 +1,33 @@
+# WebifyCz
+
+> Tvorba webových stránek a e-shopů na míru, SEO a správa webů pro malé firmy a živnostníky v České republice. Provozovatel: David Mráz, IČO 29893810. Web je ve třech jazycích: čeština, angličtina, němčina.
+
+Úplný přehled stránek v Markdownu najdete v [sitemap.md](https://webifycz.eu/sitemap.md). Odpovědi na nejčastější otázky o službách jsou v [index.md](https://webifycz.eu/index.md).
+
+## Služby
+- [Tvorba webových stránek](https://webifycz.eu/tvorba-webovych-stranek/index.md): Tvorba webových stránek na míru pro malé firmy a živnostníky: srozumitelný obsah, rychlé načítání a snadná poptávka. Podívejte se na realizace.
+- [Tvorba e-shopů](https://webifycz.eu/tvorba-eshopu/index.md): Tvorba e-shopů pro malé firmy: přehledný katalog, jednoduchá objednávka a administrace, ve které se vyznáte. Reference včetně e-shopu na Shoptetu.
+- [Redesign webů](https://webifycz.eu/redesign-webu/index.md): Redesign zastaralého webu: modernější vzhled, jasnější struktura a rychlejší načítání. Hlídáme i adresy stránek, aby se nerozbily. Nezávazná poptávka.
+- [SEO optimalizace](https://webifycz.eu/seo-optimalizace/index.md): SEO optimalizace pro malé firmy: technický stav webu, klíčová slova, struktura a obsah, aby vás zákazníci našli na Googlu a Seznamu.
+- [Správa a rozvoj webů](https://webifycz.eu/sprava-webu/index.md): Správa a údržba firemního webu: pravidelné aktualizace, drobné úpravy a technická podpora, aby web rostl spolu s vaší firmou.
+
+## Hlavní stránky
+- [Čeština](https://webifycz.eu/index.md)
+- [English](https://webifycz.eu/en/index.md)
+- [Deutsch](https://webifycz.eu/de/index.md)
+
+## Realizace
+- [Krok ven](https://krok-ven.cz/): web a e-shop na Shoptetu
+- [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/): firemní web s poptávkovým formulářem
+- [MeLoan Credit](https://www.meloancredit.cz/): web finanční společnosti s administrací
+- [VextroBau](https://vextrobau.cz/): vícejazyčný web (CS, DE, EN)
+- [AH terapie](https://www.ahterapie.cz/): prezentační web terapeutické služby
+
+## Kontakt
+- E-mail: davidmraz@webifycz.eu
+- Instagram: https://www.instagram.com/webifycz.eu/
+- TikTok: https://www.tiktok.com/@webifycz.eu
+
+## Optional
+- [Zásady ochrany osobních údajů](https://webifycz.eu/ochrana-osobnich-udaju.md)
+- [Zásady cookies](https://webifycz.eu/cookies.md)
