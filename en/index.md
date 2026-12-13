@@ -11,11 +11,11 @@ Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https:
 
 A website should say clearly what you do and make it easy for customers to contact you or buy from you.
 
-- **Website design and development**: Custom business websites: services, price list, project gallery and an enquiry form, usable on mobile and desktop.
-- **E-commerce solutions**: Online shops on Shoptet or built to order: product catalogue, checkout and an admin for managing products and orders.
-- **Website redesign**: An outdated site gets a new structure, design and faster loading. Where addresses change, we set up redirects so old links keep working.
-- **SEO optimisation**: Technical and content SEO: site speed, structure and copy based on what people search for on Google and Seznam.
-- **Website maintenance and development**: Regular updates, small edits to text and photos, and technical support when something breaks.
+- **Website design and development**: Custom-built business websites that clearly explain what you do and lead visitors to get in touch. Fast, clear and comfortable on mobile and desktop.
+- **E-commerce solutions**: Online shops ready to sell: a clear catalogue, a simple checkout and an admin you can actually find your way around.
+- **Website redesign**: An outdated site gets a modern look, a clearer structure and faster loading, so it serves your customers well.
+- **SEO optimisation**: Technical and content SEO that helps customers find you on Google when they search for your services.
+- **Website maintenance and development**: Regular updates, small changes and technical support. Your website can grow along with your business.
 
 ## Projects
 
@@ -25,11 +25,11 @@ Business websites and online shops we have built. Each project links to the live
 - [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/) (Business website): Body shop, car service and tyre service with a before/after gallery of jobs and an enquiry form.
 - [MeLoan Credit](https://www.meloancredit.cz/) (Business website): Website of a financial company that arranges financing for business investments, with a custom admin.
 - [VextroBau](https://vextrobau.cz/) (Multilingual business website): Website of an installation company for the German market, switchable between three languages. Languages: Czech, German, English.
-- [AH terapie](https://www.ahterapie.cz/) (Showcase website): A website for a therapy service with a description of care, price list and booking.
+- [AH terapie](https://www.ahterapie.cz/) (Showcase website): A calm website for a therapy service with a description of care, price list and booking.
 
 ## How we work
 
-Four steps from the first consultation to a live website.
+Four simple steps from the first consultation to a live website.
 
 1. **Consultation**: You tell us your vision and the goals of the website.
 2. **Design**: We prepare a proposed solution.
@@ -64,7 +64,7 @@ Yes. We offer long-term maintenance: regular updates, small changes and technica
 
 ## Contact
 
-Describe what you need. We will get back to you and agree the next step.
+Tell us your idea. We will get back to you and find the right solution together.
 
 - E-mail: davidmraz@webifycz.eu
 - WebifyCz, operated by David Mráz, Company ID (IČO) 29893810

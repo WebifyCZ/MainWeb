@@ -11,11 +11,11 @@ Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https:
 
 Web má srozumitelně říct, co děláte, a usnadnit zákazníkovi, aby se vám ozval nebo u vás nakoupil.
 
-- **[Tvorba webových stránek](https://webifycz.eu/tvorba-webovych-stranek/index.md)**: Prezentační weby na míru: služby, ceník, galerie zakázek a poptávkový formulář, použitelné na mobilu i na počítači.
-- **[E-shopy na míru](https://webifycz.eu/tvorba-eshopu/index.md)**: E-shop na Shoptetu nebo na míru: katalog produktů, objednávka a administrace, ve které spravujete zboží a objednávky.
-- **[Redesign webů](https://webifycz.eu/redesign-webu/index.md)**: Zastaralý web dostane novou strukturu, vzhled a rychlejší načítání. U změněných adres nastavíme přesměrování, aby staré odkazy fungovaly dál.
-- **[SEO optimalizace](https://webifycz.eu/seo-optimalizace/index.md)**: Technické a obsahové SEO: rychlost webu, jeho struktura a texty podle toho, co lidé na Googlu a Seznamu hledají.
-- **[Správa a rozvoj webů](https://webifycz.eu/sprava-webu/index.md)**: Pravidelné aktualizace, drobné úpravy textů a fotek a technická podpora, když se něco rozbije.
+- **[Tvorba webových stránek](https://webifycz.eu/tvorba-webovych-stranek/index.md)**: Prezentační weby na míru, které srozumitelně vysvětlí, co děláte, a vedou návštěvníka k poptávce. Rychlé, přehledné a pohodlné na mobilu i na počítači.
+- **[E-shopy na míru](https://webifycz.eu/tvorba-eshopu/index.md)**: E-shopy připravené pro online prodej: přehledný katalog, jednoduchá objednávka a administrace, ve které se vyznáte.
+- **[Redesign webů](https://webifycz.eu/redesign-webu/index.md)**: Zastaralý web dostane moderní vzhled, jasnější strukturu a rychlejší načítání, aby zákazníkům dělal dobrou službu.
+- **[SEO optimalizace](https://webifycz.eu/seo-optimalizace/index.md)**: Technické i obsahové SEO, které pomáhá, aby vás zákazníci našli na Googlu ve chvíli, kdy hledají vaše služby.
+- **[Správa a rozvoj webů](https://webifycz.eu/sprava-webu/index.md)**: Pravidelné aktualizace, drobné úpravy a technická podpora. Web může růst spolu s vaší firmou.
 
 ## Realizace
 
@@ -25,11 +25,11 @@ Firemní weby a e-shopy, které jsme vytvořili. U každého projektu najdete od
 - [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/) (Firemní web): Karosářství, autoservis a pneuservis s galerií zakázek před/po a poptávkovým formulářem.
 - [MeLoan Credit](https://www.meloancredit.cz/) (Firemní web): Web finanční společnosti, která zprostředkovává financování firemních investic, s vlastní administrací.
 - [VextroBau](https://vextrobau.cz/) (Vícejazyčný firemní web): Web instalační firmy pro německý trh, přepínatelný mezi třemi jazyky. Jazyky: čeština, němčina, angličtina.
-- [AH terapie](https://www.ahterapie.cz/) (Prezentační web): Prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
+- [AH terapie](https://www.ahterapie.cz/) (Prezentační web): Klidný prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
 
 ## Proces spolupráce
 
-Čtyři kroky od první konzultace po spuštěný web.
+Čtyři jednoduché kroky od první konzultace po spuštěný web.
 
 1. **Konzultace**: Sdělíte nám svou představu a cíle webu.
 2. **Návrh**: Připravíme návrh řešení.
@@ -64,7 +64,7 @@ Ano. Nabízíme dlouhodobou správu a údržbu webu: pravidelné aktualizace, dr
 
 ## Kontakt
 
-Popište, co potřebujete. Ozveme se vám a domluvíme další postup.
+Napište nám svou představu. Ozveme se vám a společně najdeme vhodné řešení.
 
 - E-mail: davidmraz@webifycz.eu
 - WebifyCz, provozovatel David Mráz, IČO 29893810

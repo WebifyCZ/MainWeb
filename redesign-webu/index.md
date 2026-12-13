@@ -1,8 +1,8 @@
 # Redesign webových stránek
 
-> Redesign zastaralého webu: nová struktura, vzhled a rychlejší načítání. U změněných adres nastavíme přesměrování. Nezávazná poptávka.
+> Redesign zastaralého webu: modernější vzhled, jasnější struktura a rychlejší načítání. Hlídáme i adresy stránek, aby se nerozbily. Nezávazná poptávka.
 
-Zastaralý web dostane novou strukturu, vzhled a rychlejší načítání. Obsah, který funguje, zachováme.
+Zastaralý web dostane moderní vzhled, jasnější strukturu a rychlejší načítání, aby zákazníkům dělal dobrou službu. Co funguje, zachováme.
 
 Zdroj: https://webifycz.eu/redesign-webu/
 

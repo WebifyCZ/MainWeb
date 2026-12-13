@@ -2,7 +2,7 @@
 
 > SEO optimalizace pro malé firmy: technický stav webu, klíčová slova, struktura a obsah, aby vás zákazníci našli na Googlu a Seznamu.
 
-SEO pomáhá, aby vás zákazníci našli na Googlu a Seznamu ve chvíli, kdy hledají vaše služby. Je to dlouhodobá práce a konkrétní pozici slíbit nelze. Zlepšit se dá technický stav webu a jeho obsah.
+SEO pomáhá, aby vás zákazníci našli na Googlu a Seznamu ve chvíli, kdy hledají vaše služby. Je to dlouhodobá práce, u které nelze slíbit konkrétní pozici, ale lze dělat věci, které web udělají čitelnějším pro lidi i vyhledávače.
 
 Zdroj: https://webifycz.eu/seo-optimalizace/
 
@@ -31,7 +31,7 @@ Obvykle jde o týdny až měsíce. Záleží na konkurenci v oboru, stáří web
 
 ### Garantujete první místo na Googlu?
 
-Ne. Pořadí výsledků řídí vyhledávač, takže slib první pozice nelze splnit. Slíbit lze úpravy technického stavu a obsahu, jejichž dopad se dá sledovat v Search Console.
+Ne. Pořadí výsledků nikdo kromě vyhledávače neřídí, a kdo garantuje první místo, nemůže slib splnit. Garantovat lze pečlivou práci a měřitelné zlepšení technického stavu a obsahu.
 
 ### Zajišťujete také SEO?
 

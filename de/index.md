@@ -11,11 +11,11 @@ Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https:
 
 Eine Website soll verständlich sagen, was Sie tun, und es Kunden leicht machen, sich zu melden oder bei Ihnen zu kaufen.
 
-- **Website-Erstellung**: Maßgeschneiderte Unternehmenswebsites: Leistungen, Preisliste, Referenzgalerie und Anfrageformular, nutzbar auf Smartphone und Computer.
-- **E-Commerce-Lösungen**: Onlineshops auf Shoptet oder nach Maß: Produktkatalog, Bestellung und eine Verwaltung für Produkte und Bestellungen.
-- **Website-Relaunch**: Eine veraltete Website erhält eine neue Struktur, ein neues Design und schnellere Ladezeiten. Wo sich Adressen ändern, richten wir Weiterleitungen ein, damit alte Links weiter funktionieren.
-- **SEO-Optimierung**: Technisches und inhaltliches SEO: Ladegeschwindigkeit, Struktur und Texte nach dem, was Menschen bei Google und Seznam suchen.
-- **Betreuung und Weiterentwicklung**: Regelmäßige Updates, kleine Änderungen an Texten und Fotos und technischer Support, wenn etwas nicht funktioniert.
+- **Website-Erstellung**: Maßgeschneiderte Unternehmenswebsites, die verständlich erklären, was Sie tun, und Besucher zur Anfrage führen. Schnell, übersichtlich und komfortabel auf Smartphone und Computer.
+- **E-Commerce-Lösungen**: Onlineshops, die für den Verkauf bereit sind: übersichtlicher Katalog, einfache Bestellung und eine Administration, in der Sie sich zurechtfinden.
+- **Website-Relaunch**: Eine veraltete Website erhält ein modernes Design, eine klarere Struktur und schnellere Ladezeiten, damit sie Ihren Kunden gute Dienste leistet.
+- **SEO-Optimierung**: Technisches und inhaltliches SEO, damit Kunden Sie bei Google finden, wenn sie nach Ihren Leistungen suchen.
+- **Betreuung und Weiterentwicklung**: Regelmäßige Updates, kleine Anpassungen und technischer Support. Ihre Website kann mit Ihrem Unternehmen wachsen.
 
 ## Projekte
 
@@ -25,11 +25,11 @@ Unternehmenswebsites und Onlineshops, die wir erstellt haben. Bei jedem Projekt 
 - [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/) (Unternehmenswebsite): Karosserie, Autowerkstatt und Reifenservice mit einer Vorher-Nachher-Galerie und Anfrageformular.
 - [MeLoan Credit](https://www.meloancredit.cz/) (Unternehmenswebsite): Website eines Finanzunternehmens, das Finanzierungen für Unternehmensinvestitionen vermittelt, mit eigener Administration.
 - [VextroBau](https://vextrobau.cz/) (Mehrsprachige Unternehmenswebsite): Website eines Installationsbetriebs für den deutschen Markt, umschaltbar zwischen drei Sprachen. Sprachen: Tschechisch, Deutsch, Englisch.
-- [AH terapie](https://www.ahterapie.cz/) (Präsentationswebsite): Eine Website für eine therapeutische Praxis mit Beschreibung der Leistungen, Preisliste und Terminbuchung.
+- [AH terapie](https://www.ahterapie.cz/) (Präsentationswebsite): Eine ruhige Website für eine therapeutische Praxis mit Beschreibung der Leistungen, Preisliste und Terminbuchung.
 
 ## Zusammenarbeit
 
-Vier Schritte von der ersten Beratung bis zur fertigen Website.
+Vier einfache Schritte von der ersten Beratung bis zur fertigen Website.
 
 1. **Beratung**: Sie teilen uns Ihre Vorstellung und die Ziele der Website mit.
 2. **Entwurf**: Wir erarbeiten einen Lösungsvorschlag.
@@ -64,7 +64,7 @@ Ja. Wir bieten langfristige Betreuung und Wartung der Website: regelmäßige Upd
 
 ## Kontakt
 
-Beschreiben Sie, was Sie brauchen. Wir melden uns bei Ihnen und vereinbaren das weitere Vorgehen.
+Schreiben Sie uns Ihre Vorstellung. Wir melden uns bei Ihnen und finden gemeinsam die passende Lösung.
 
 - E-mail: davidmraz@webifycz.eu
 - WebifyCz, Betreiber David Mráz, IČO 29893810
