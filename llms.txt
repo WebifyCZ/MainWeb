@@ -5,11 +5,11 @@
 Úplný přehled stránek v Markdownu najdete v [sitemap.md](https://webifycz.eu/sitemap.md). Odpovědi na nejčastější otázky o službách jsou v [index.md](https://webifycz.eu/index.md).
 
 ## Služby
-- [Tvorba webových stránek](https://webifycz.eu/tvorba-webovych-stranek/index.md): Tvorba webových stránek na míru pro malé firmy a živnostníky: srozumitelný obsah, rychlé načítání a snadná poptávka. Podívejte se na realizace.
-- [Tvorba e-shopů](https://webifycz.eu/tvorba-eshopu/index.md): Tvorba e-shopů pro malé firmy: přehledný katalog, jednoduchá objednávka a administrace, ve které se vyznáte. Reference včetně e-shopu na Shoptetu.
-- [Redesign webů](https://webifycz.eu/redesign-webu/index.md): Redesign zastaralého webu: modernější vzhled, jasnější struktura a rychlejší načítání. Hlídáme i adresy stránek, aby se nerozbily. Nezávazná poptávka.
+- [Tvorba webových stránek](https://webifycz.eu/tvorba-webovych-stranek/index.md): Tvorba webových stránek na míru pro malé firmy a živnostníky: služby, ceník, galerie zakázek a poptávkový formulář. Podívejte se na realizace.
+- [Tvorba e-shopů](https://webifycz.eu/tvorba-eshopu/index.md): Tvorba e-shopů pro malé firmy: katalog produktů, objednávka a administrace zboží. Reference včetně e-shopu na Shoptetu.
+- [Redesign webů](https://webifycz.eu/redesign-webu/index.md): Redesign zastaralého webu: nová struktura, vzhled a rychlejší načítání. U změněných adres nastavíme přesměrování. Nezávazná poptávka.
 - [SEO optimalizace](https://webifycz.eu/seo-optimalizace/index.md): SEO optimalizace pro malé firmy: technický stav webu, klíčová slova, struktura a obsah, aby vás zákazníci našli na Googlu a Seznamu.
-- [Správa a rozvoj webů](https://webifycz.eu/sprava-webu/index.md): Správa a údržba firemního webu: pravidelné aktualizace, drobné úpravy a technická podpora, aby web rostl spolu s vaší firmou.
+- [Správa a rozvoj webů](https://webifycz.eu/sprava-webu/index.md): Správa a údržba firemního webu: pravidelné aktualizace, drobné úpravy textů a fotek a technická podpora.
 
 ## Hlavní stránky
 - [Čeština](https://webifycz.eu/index.md)

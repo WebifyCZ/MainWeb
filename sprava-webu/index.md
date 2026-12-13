@@ -1,8 +1,8 @@
 # Správa a údržba webu
 
-> Správa a údržba firemního webu: pravidelné aktualizace, drobné úpravy a technická podpora, aby web rostl spolu s vaší firmou.
+> Správa a údržba firemního webu: pravidelné aktualizace, drobné úpravy textů a fotek a technická podpora.
 
-Web není hotový ve chvíli, kdy se spustí. Mění se služby, ceny i technologie. Postaráme se, aby zůstal aktuální, funkční a mohl růst spolu s vaší firmou.
+Po spuštění se mění služby, ceny i technologie, na kterých web běží. Správa drží web aktuální a řeší chyby, když se něco rozbije.
 
 Zdroj: https://webifycz.eu/sprava-webu/
 
@@ -15,7 +15,7 @@ Zdroj: https://webifycz.eu/sprava-webu/
 
 ## Proč se o web starat
 
-Neudržovaný web časem ztrácí aktuálnost, bývá pomalejší a může mít chyby nebo bezpečnostní slabiny. Pravidelná péče je jednodušší než oprava po delší době.
+Neudržovaný web časem ztrácí aktuálnost, bývá pomalejší a může mít chyby nebo bezpečnostní slabiny.
 
 ## Jak to funguje
 
