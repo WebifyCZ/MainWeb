@@ -120,6 +120,11 @@ form.addEventListener("submit", (e) => {
   const results = fields.map(validateField);
   if (results.includes(false)) {
     $("#ok").textContent = "";
+    fields.forEach((f, i) => {
+      const w = f.closest(".field");
+      if (results[i] || !w) return;
+      w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake");
+    });
     fields[results.indexOf(false)].focus();
     return;
   }
@@ -146,6 +151,7 @@ async function sendForm(ok) {
     return;
   }
   btn.disabled = true;
+  btn.classList.add("is-sending");
   ok.textContent = t("js.sending");
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20000);
@@ -173,10 +179,12 @@ async function sendForm(ok) {
   const results = await Promise.allSettled([toDatabase, toEmail]);
   clearTimeout(timer);
   btn.disabled = false;
+  btn.classList.remove("is-sending");
   if (results.some((r) => r.status === "fulfilled" && r.value === true)) {
-    ok.textContent = t("js.sentOk");
+    ok.textContent = "";
     form.reset();
     fields.forEach((f) => f.setAttribute("aria-invalid", "false"));
+    showSent();
   } else {
     ok.innerHTML = "";
     ok.append(t("js.sendFail"));
@@ -185,6 +193,83 @@ async function sendForm(ok) {
     a.textContent = t("js.mailLink");
     ok.append(a, ".");
   }
+}
+
+/* ---- Úspěšné odeslání: fajfka + konfety ---- */
+const sent = $("#sent");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const CONFETTI = ["#4DB9FF", "#0A64A6", "#101B2D", "#FFC857", "#FF7A59", "#8FD6FF"];
+
+function showSent() {
+  [...form.children].forEach((c) => { if (c !== sent) c.inert = true; });
+  form.classList.add("is-sent");
+  sent.hidden = false;
+  form.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
+  requestAnimationFrame(() => {
+    sent.classList.add("show");
+    $("#sent-h").focus({ preventScroll: true });
+    if (!reduceMotion.matches) burst();
+  });
+}
+
+$("#sent-again").addEventListener("click", () => {
+  sent.classList.remove("show");
+  sent.hidden = true;
+  form.classList.remove("is-sent");
+  [...form.children].forEach((c) => { c.inert = false; });
+  $("#name").focus();
+});
+
+function burst() {
+  const canvas = $("#confetti");
+  const box = form.getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = box.width * dpr;
+  canvas.height = box.height * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const tk = $(".tick", sent).getBoundingClientRect();
+  const ox = tk.left - box.left + tk.width / 2;
+  const oy = tk.top - box.top + tk.height / 2;
+  const parts = Array.from({ length: 120 }, () => {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25;
+    const speed = 6 + Math.random() * 9;
+    return {
+      x: ox, y: oy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4,
+      c: CONFETTI[(Math.random() * CONFETTI.length) | 0], round: Math.random() < 0.3, sway: Math.random() * 6.28,
+    };
+  });
+  let last = performance.now();
+  const start = last;
+  (function frame(now) {
+    const dt = Math.min((now - last) / 16.67, 3);
+    last = now;
+    const age = now - start;
+    ctx.clearRect(0, 0, box.width, box.height);
+    let alive = 0;
+    for (const p of parts) {
+      p.vy += 0.3 * dt;
+      p.vx *= Math.pow(0.985, dt);
+      p.vy *= Math.pow(0.99, dt);
+      p.sway += 0.08 * dt;
+      p.x += (p.vx + Math.sin(p.sway) * 0.6) * dt;
+      p.y += p.vy * dt;
+      p.r += p.vr * dt;
+      if (p.y > box.height + 20) continue;
+      alive++;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, (3200 - age) / 900));
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2.2, 0, 6.28); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (alive && age < 3300) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, box.width, box.height);
+  })(last);
 }
 
 const reviewsWidget = $("[data-featurable-async]");

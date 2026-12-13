@@ -163,7 +163,10 @@
   "meta.ogdesc": "Tvorba a redesign webových stránek, e-shopy na míru, SEO optimalizace a správa sociálních sítí pro malé firmy a živnostníky. Nezávazná poptávka.",
   "meta.ogalt": "WebifyCz – tvorba webových stránek a e-shopů pro malé firmy",
   "svc.also": "Dále zajišťujeme správu sociálních sítí (příspěvky, Reels, TikTok) a <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">cílenou online reklamu</a>.",
-  "svc.more": "Podrobnosti"
+  "svc.more": "Podrobnosti",
+  "sent.h": "Poptávka odeslána",
+  "sent.p": "Díky, ozveme se vám co nejdřív.",
+  "sent.again": "Napsat další zprávu"
  },
  "en": {
   "hero.role": "Web design, online shops, SEO",
@@ -325,7 +328,10 @@
   "meta.ogdesc": "Website design and redesign, custom online shops, SEO optimisation and social media management for small businesses and sole traders. No-obligation inquiry.",
   "meta.ogalt": "WebifyCz – websites and online shops for small businesses",
   "svc.also": "We also manage social media (posts, Reels, TikTok) and <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">targeted online advertising</a>.",
-  "svc.more": "Details"
+  "svc.more": "Details",
+  "sent.h": "Inquiry sent",
+  "sent.p": "Thank you, we will get back to you as soon as we can.",
+  "sent.again": "Send another message"
  },
  "de": {
   "hero.role": "Webdesign, Onlineshops, SEO",
@@ -487,7 +493,10 @@
   "meta.ogdesc": "Erstellung und Relaunch von Websites, individuelle Onlineshops, SEO-Optimierung und Social-Media-Betreuung für kleine Unternehmen und Selbstständige. Unverbindliche Anfrage.",
   "meta.ogalt": "WebifyCz – Websites und Onlineshops für kleine Unternehmen",
   "svc.also": "Außerdem übernehmen wir die Betreuung Ihrer Social-Media-Kanäle (Beiträge, Reels, TikTok) und <a href=\"#kontakt\" data-service=\"Správa sociálních sítí a online reklama\">gezielte Online-Werbung</a>.",
-  "svc.more": "Details"
+  "svc.more": "Details",
+  "sent.h": "Anfrage gesendet",
+  "sent.p": "Vielen Dank, wir melden uns so schnell wie möglich bei Ihnen.",
+  "sent.again": "Weitere Nachricht senden"
  }
 };
   var LANGS = ["cs", "en", "de"];

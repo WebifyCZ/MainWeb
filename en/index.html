@@ -356,7 +356,7 @@
   </script>
 <link as="font" crossorigin="" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fonts/figtree-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/style.css?v=8" rel="stylesheet"/>
+<link href="/style.css?v=9" rel="stylesheet"/>
 <script src="/i18n.js"></script>
 </head>
 <body>
@@ -602,7 +602,7 @@
 <p data-i18n="rev.gate">Google reviews are displayed by the external service Featurable. After you click, the content loads from its servers and your IP address may be transferred to them.</p>
 <button class="btn btn-ghost" data-consent-grant="" data-i18n="rev.show" type="button">Show Google reviews</button>
 </div>
-<div data-featurable-async="" hidden="" id="featurable-8617893f-26ac-496a-a7cc-c2550ad087d7"></div>
+<div data-featurable-async="" hidden="" id="featurable-2de107cc-71c4-42c2-bd2c-43cfc7c734a3"></div>
 <ul class="reviews" id="reviews"></ul>
 <details class="review-form">
 <summary data-i18n="rev.summary">Write a review directly on this site</summary>
@@ -690,6 +690,13 @@
 <button class="btn" data-i18n="f.submit" type="submit">Send inquiry</button>
 <p class="note" data-i18n="f.note">Sending this orders nothing. We will use your details only to reply to your inquiry. <a href="/ochrana-osobnich-udaju.html">Privacy policy</a>.</p>
 <p class="ok" id="ok" role="status"></p>
+<div class="sent" hidden="" id="sent">
+<canvas aria-hidden="true" id="confetti"></canvas>
+<svg aria-hidden="true" class="tick" focusable="false" viewbox="0 0 52 52"><circle cx="26" cy="26" r="24"></circle><path d="M15 27.5l8 8L38 18"></path></svg>
+<h3 data-i18n="sent.h" id="sent-h" tabindex="-1">Inquiry sent</h3>
+<p data-i18n="sent.p">Thank you, we will get back to you as soon as we can.</p>
+<button class="btn btn-ghost" data-i18n="sent.again" id="sent-again" type="button">Send another message</button>
+</div>
 </form>
 </div>
 </section>
