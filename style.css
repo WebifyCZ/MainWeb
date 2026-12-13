@@ -389,3 +389,29 @@ dialog h3{margin:0 0 .75rem}
 .aside-links a{display:block;padding:.6rem 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--head)}
 .aside-links a:hover{color:var(--accent)}
 @media (max-width:960px){.article-grid{grid-template-columns:1fr}.aside{position:static}}
+
+/* ---------- Stránky služeb: hlavička a seznamy ---------- */
+.page-top{position:relative;overflow:hidden;background:var(--surface);border-bottom:1px solid var(--line);padding:clamp(1.25rem,3vw,2rem) var(--pad) clamp(2.5rem,5vw,4rem)}
+.page-top::before{content:"";position:absolute;right:-5rem;top:-4rem;width:min(30rem,70vw);aspect-ratio:480/324;background:url(/mark-big-on-light.png) no-repeat center/contain;opacity:.07;pointer-events:none}
+:root[data-theme=dark] .page-top::before{background-image:url(/mark-big-on-dark.png)}
+.page-top .wrap{position:relative}
+.page-top .crumbs{margin-bottom:clamp(1.5rem,4vw,3rem)}
+.page-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem clamp(2rem,6vw,5rem);align-items:end}
+.page-head .role{margin:0 0 1rem}
+.page-head h1{font-size:clamp(2.4rem,5.2vw,4.4rem);margin:0;text-wrap:balance}
+.page-head .lead{margin:0;font-size:1.15rem}
+@media (max-width:960px){.page-head{grid-template-columns:1fr}}
+.article{padding-top:clamp(2.5rem,5vw,4rem)}
+.article article>h2{display:flex;align-items:center;gap:1.25rem;font-size:1.5rem;margin:3rem 0 1rem}
+.article article>h2:first-child{margin-top:0}
+.article article>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.article ul:not(.aside-links):not(.examples){list-style:none;padding:0;margin:0 0 1rem;border-bottom:1px solid var(--line)}
+.article ul:not(.aside-links):not(.examples) li{position:relative;margin:0;padding:.8rem 0 .8rem 1.6rem;border-top:1px solid var(--line)}
+.article ul:not(.aside-links):not(.examples) li::before{content:"";position:absolute;left:0;top:1.35rem;width:.5rem;height:.5rem;border-radius:1px;background:var(--blue)}
+.examples li{grid-template-columns:9.5rem minmax(0,1fr);gap:1.25rem;align-items:center;padding:1rem 0}
+.examples .thumb{display:block;overflow:hidden;border-radius:6px;outline:1px solid color-mix(in srgb,var(--head) 12%,transparent);outline-offset:-1px}
+.examples .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.examples li div{display:grid;gap:.2rem}
+@media (max-width:520px){.examples li{grid-template-columns:6.5rem minmax(0,1fr);gap:1rem}}
+.article{max-width:calc(var(--max) + 2*var(--pad))}
+.page-top::before{opacity:.05}

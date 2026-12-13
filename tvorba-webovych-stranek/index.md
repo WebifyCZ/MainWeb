@@ -1,6 +1,6 @@
 # Tvorba webových stránek na míru
 
-> Tvorba webových stránek na míru pro malé firmy a živnostníky: srozumitelný obsah, rychlé načítání a snadná poptávka. Podívejte se na realizace.
+> Tvorba webových stránek na míru pro malé firmy a živnostníky: služby, ceník, galerie zakázek a poptávkový formulář. Podívejte se na realizace.
 
 Firemní web má návštěvníkovi během pár vteřin říct, co děláte, pro koho to děláte a jak se vám ozvat. Takové weby navrhujeme a stavíme pro malé firmy a živnostníky.
 
@@ -8,7 +8,7 @@ Zdroj: https://webifycz.eu/tvorba-webovych-stranek/
 
 ## Pro koho je web na míru
 
-Pro firmy a živnostníky, kteří chtějí web, který odpovídá jejich službám, a ne hotovou šablonu s vyměněným logem. Typicky jde o prezentaci služeb, ceník, galerii zakázek nebo stránku, která vede k poptávce.
+Pro firmy a živnostníky, jejichž služby se do hotové šablony nevejdou. Typicky jde o prezentaci služeb, ceník, galerii zakázek nebo stránku, která vede k poptávce.
 
 ## Co při tvorbě řešíme
 
@@ -29,7 +29,7 @@ Cena závisí na rozsahu: kolik stránek web má, kolik textů a fotografií dod
 ## Ukázky z praxe
 
 - [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/): Firemní web karosářství s galerií zakázek před a po a poptávkovým formulářem.
-- [AH terapie](https://www.ahterapie.cz/): Klidný prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
+- [AH terapie](https://www.ahterapie.cz/): Prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
 - [VextroBau](https://vextrobau.cz/): Web instalační firmy pro německý trh, přepínatelný mezi češtinou, němčinou a angličtinou.
 
 ## Časté otázky

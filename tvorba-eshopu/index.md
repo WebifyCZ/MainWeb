@@ -1,6 +1,6 @@
 # Tvorba e-shopů na míru i na Shoptetu
 
-> Tvorba e-shopů pro malé firmy: přehledný katalog, jednoduchá objednávka a administrace, ve které se vyznáte. Reference včetně e-shopu na Shoptetu.
+> Tvorba e-shopů pro malé firmy: katalog produktů, objednávka a administrace zboží. Reference včetně e-shopu na Shoptetu.
 
 E-shop má kupujícímu usnadnit cestu od produktu k objednávce a vám správu sortimentu a objednávek. Navrhujeme ho tak, aby byl přehledný pro zákazníka i pro toho, kdo ho spravuje.
 
