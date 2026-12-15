@@ -26,6 +26,7 @@ Firemní weby a e-shopy, které jsme vytvořili. U každého projektu najdete od
 - [MeLoan Credit](https://www.meloancredit.cz/) (Firemní web): Web finanční společnosti, která zprostředkovává financování firemních investic, s vlastní administrací.
 - [VextroBau](https://vextrobau.cz/) (Vícejazyčný firemní web): Web instalační firmy pro německý trh, přepínatelný mezi třemi jazyky. Jazyky: čeština, němčina, angličtina.
 - [AH terapie](https://www.ahterapie.cz/) (Prezentační web): Prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
+- [Renova360](https://renova360.cz/) (Prezentační web): Prezentační web zednické a rekonstrukční firmy z Chomutova s přehledem služeb, realizací a kontaktem.
 
 ## Proces spolupráce
 

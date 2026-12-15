@@ -31,6 +31,7 @@ Cena závisí na rozsahu: kolik stránek web má, kolik textů a fotografií dod
 - [Štěpánek autoservis](https://karosarstvistepanekpneuservis.cz/): Firemní web karosářství s galerií zakázek před a po a poptávkovým formulářem.
 - [AH terapie](https://www.ahterapie.cz/): Prezentační web terapeutické služby s popisem péče, ceníkem a objednáním.
 - [VextroBau](https://vextrobau.cz/): Web instalační firmy pro německý trh, přepínatelný mezi češtinou, němčinou a angličtinou.
+- [Renova360](https://renova360.cz/): Prezentační web zednické a rekonstrukční firmy z Chomutova s přehledem služeb a realizací.
 
 ## Časté otázky
 
