@@ -5,10 +5,10 @@ const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
 const POLICY_VERSION = "v2";
 const CONSENT_KEY = "webify_consent";
 const CONSENT_DAYS = 180;
-const WIDGET_SRC = "https://cdn.trustindex.io/loader.js?fbfb2be878c0792051967f6a50e";
+const WIDGET_SRC = "https://cdn.trustindex.io/loader.js?fbfb2be878c0792051967f6a50e"; // hlavní (světlý) widget
 // Tmavá varianta widgetu: v Trustindexu vytvořte druhý widget s tmavým stylem a sem vložte jeho odkaz z loader.js.
 // Když je prázdné, používá se jeden widget ve světlém panelu v obou režimech.
-const WIDGET_SRC_DARK = "";
+const WIDGET_SRC_DARK = ""; // sem vložte odkaz na druhý, tmavý widget
 
 function db(path, options = {}) {
   return fetch(SUPABASE_URL + "/rest/v1/" + path, {
