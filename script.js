@@ -5,7 +5,10 @@ const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
 const POLICY_VERSION = "v2";
 const CONSENT_KEY = "webify_consent";
 const CONSENT_DAYS = 180;
-const WIDGET_SRC = "https://cdn.trustindex.io/loader.js?351516a87c967915ba26d065688";
+const WIDGET_SRC = "https://cdn.trustindex.io/loader.js?fbfb2be878c0792051967f6a50e";
+// Tmavá varianta widgetu: v Trustindexu vytvořte druhý widget s tmavým stylem a sem vložte jeho odkaz z loader.js.
+// Když je prázdné, používá se jeden widget ve světlém panelu v obou režimech.
+const WIDGET_SRC_DARK = "";
 
 function db(path, options = {}) {
   return fetch(SUPABASE_URL + "/rest/v1/" + path, {
@@ -37,6 +40,7 @@ const consentDialog = $("#cookie-dialog");
 const themeBtn = $(".theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
+  syncWidgetTheme();
   themeBtn.setAttribute("aria-label", t(theme === "dark" ? "js.themeLight" : "js.themeDark"));
 }
 function initTheme() {
@@ -311,11 +315,26 @@ function writeConsent(external, action) {
   return record;
 }
 
+function widgetSrc() {
+  return WIDGET_SRC_DARK && document.documentElement.dataset.theme === "dark" ? WIDGET_SRC_DARK : WIDGET_SRC;
+}
+
+function syncWidgetTheme() {
+  const box = $("[data-reviews-widget]");
+  if (!box) return;
+  box.dataset.widgetTheme = WIDGET_SRC_DARK && document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  if (!widgetLoaded || box.dataset.src === widgetSrc()) return;
+  box.innerHTML = "";   // přepnutí na widget ve stylu aktuálního režimu
+  widgetLoaded = false;
+  loadWidget();
+}
+
 function loadWidget() {
   if (widgetLoaded) return;
   widgetLoaded = true;
+  $("[data-reviews-widget]").dataset.src = widgetSrc();
   const s = document.createElement("script");
-  s.src = WIDGET_SRC;
+  s.src = widgetSrc();
   s.defer = true;
   s.async = true;
   $("[data-reviews-widget]").append(s); // Trustindex vykreslí widget na místě skriptu

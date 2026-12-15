@@ -182,6 +182,8 @@ button:disabled{opacity:.6;cursor:wait}
 .trust-logo img{width:min(12rem,60%);height:auto}
 .gate{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:1.5rem;border:1px solid var(--line);border-radius:var(--r-frame);background:var(--surface);margin-top:1.5rem}
 .gate[hidden],[data-reviews-widget][hidden]{display:none}
+@media (prefers-color-scheme:dark){[data-reviews-widget]:not([data-widget-theme=dark]){background:#14223A;color:#E7ECF5;border:1px solid #1D3050;box-shadow:none}}
+[data-reviews-widget][data-widget-theme=dark]{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
 .gate p{margin:0;color:var(--soft);font-size:.9375rem}
 .reviews{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
 .reviews:empty{display:none}
