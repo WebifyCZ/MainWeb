@@ -167,7 +167,9 @@ button:disabled{opacity:.6;cursor:wait}
 /* ---------- Reference ---------- */
 .trust-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem clamp(2rem,6vw,5rem);align-items:start}
 .hero-grid>*,.contact-grid>*,.faq-grid>*,.trust-grid>*{min-width:0}
-[data-reviews-widget]{max-width:100%;min-width:0;overflow:hidden;margin-top:1.5rem}
+.reviews-wide{margin-top:clamp(2.5rem,5vw,3.5rem)}
+.reviews-wide .gate{margin-top:0}
+[data-reviews-widget]{max-width:100%;min-width:0;overflow:hidden;margin-top:0;padding:clamp(1rem,2.5vw,1.75rem) clamp(1.25rem,3vw,2.25rem);background:#fff;color:#1b2333;border-radius:var(--r-frame);box-shadow:0 20px 40px -28px rgb(0 0 0/.55)}
 .reviews,.reviews li,.reviews blockquote{min-width:0;overflow-wrap:anywhere}
 .trust-main .head{margin-bottom:2rem}
 .nb{white-space:nowrap}
