@@ -2,10 +2,10 @@
 
 const SUPABASE_URL = "https://ajsqnufpavmggtobypcd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qHjy6EEuIf4Bz3rDHLySdA_Cbe6Mdls";
-const POLICY_VERSION = "v1";
+const POLICY_VERSION = "v2";
 const CONSENT_KEY = "webify_consent";
 const CONSENT_DAYS = 180;
-const WIDGET_SRC = "https://featurable.com/assets/bundle.js";
+const WIDGET_SRC = "https://cdn.trustindex.io/loader.js?351516a87c967915ba26d065688";
 
 function db(path, options = {}) {
   return fetch(SUPABASE_URL + "/rest/v1/" + path, {
@@ -272,7 +272,7 @@ function burst() {
   })(last);
 }
 
-const reviewsWidget = $("[data-featurable-async]");
+const reviewsWidget = $("[data-reviews-widget]");
 if (reviewsWidget) {
   const watcher = new MutationObserver(() => {
     if (/failed to load/i.test(reviewsWidget.textContent)) {
@@ -317,14 +317,14 @@ function loadWidget() {
   const s = document.createElement("script");
   s.src = WIDGET_SRC;
   s.defer = true;
-  s.charset = "UTF-8";
-  document.body.append(s);
+  s.async = true;
+  $("[data-reviews-widget]").append(s); // Trustindex vykreslí widget na místě skriptu
 }
 
 function applyConsent(record) {
   externalAllowed = Boolean(record && record.external);
   $("#reviews-gate").hidden = externalAllowed;
-  const widget = $("[data-featurable-async]");
+  const widget = $("[data-reviews-widget]");
   widget.hidden = !externalAllowed;
   if (externalAllowed) loadWidget();
 }

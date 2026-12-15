@@ -167,7 +167,7 @@ button:disabled{opacity:.6;cursor:wait}
 /* ---------- Reference ---------- */
 .trust-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem clamp(2rem,6vw,5rem);align-items:start}
 .hero-grid>*,.contact-grid>*,.faq-grid>*,.trust-grid>*{min-width:0}
-[data-featurable-async]{max-width:100%;min-width:0;overflow:hidden;margin-top:1.5rem}
+[data-reviews-widget]{max-width:100%;min-width:0;overflow:hidden;margin-top:1.5rem}
 .reviews,.reviews li,.reviews blockquote{min-width:0;overflow-wrap:anywhere}
 .trust-main .head{margin-bottom:2rem}
 .nb{white-space:nowrap}
@@ -179,7 +179,7 @@ button:disabled{opacity:.6;cursor:wait}
 .trust-logo{margin-top:2.5rem}
 .trust-logo img{width:min(12rem,60%);height:auto}
 .gate{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:1.5rem;border:1px solid var(--line);border-radius:var(--r-frame);background:var(--surface);margin-top:1.5rem}
-.gate[hidden],[data-featurable-async][hidden]{display:none}
+.gate[hidden],[data-reviews-widget][hidden]{display:none}
 .gate p{margin:0;color:var(--soft);font-size:.9375rem}
 .reviews{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
 .reviews:empty{display:none}

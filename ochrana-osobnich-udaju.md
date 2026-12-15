@@ -29,7 +29,7 @@ Poskytnutí údajů je dobrovolné. Bez e-mailové adresy vám ale nemohu na pop
 - **Web3Forms**: služba, která z formuláře odešle upozornění e-mailem.
 - **GitHub, Inc.**: hosting webu (GitHub Pages).
 - **Poskytovatel e-mailu** domény webifycz.eu: doručení a uložení e-mailové komunikace.
-- Pouze s vaším souhlasem s externím obsahem: **Featurable** (zobrazení recenzí z Googlu). Tato služba při načtení získá vaši IP adresu.
+- Pouze s vaším souhlasem s externím obsahem: **Trustindex** (zobrazení recenzí z Googlu). Tato služba při načtení získá vaši IP adresu.
 
 Někteří poskytovatelé mohou údaje zpracovávat mimo EU/EHP, zejména v USA. Předání se pak opírá o záruky podle kapitoly V GDPR, typicky o rozhodnutí o odpovídající ochraně nebo o standardní smluvní doložky.
 

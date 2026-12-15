@@ -19,7 +19,7 @@ Tyto položky jsou potřebné pro fungování služeb, které si na webu sami vy
 
 | Služba     | K čemu slouží                                          | Co se děje                                                                                                                                   |
 |------------|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| Featurable | Zobrazení recenzí z Googlu v sekci Důvěra a reference. | Načte se skript a obsah z jejích serverů. Služba získá vaši IP adresu a může ukládat vlastní data. Podrobnosti viz zásady služby Featurable. |
+| Trustindex | Zobrazení recenzí z Googlu v sekci Důvěra a reference. | Načte se skript a obsah z jejích serverů. Služba získá vaši IP adresu a může ukládat vlastní data. Podrobnosti viz zásady služby Trustindex. |
 
 Bez vašeho souhlasu se nic z toho nenačte. Místo recenzí z Googlu uvidíte tlačítko. Náhledy realizací jsou uloženy přímo na tomto webu a souhlas nepotřebují.
 
