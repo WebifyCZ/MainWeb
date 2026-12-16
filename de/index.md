@@ -2,7 +2,7 @@
 
 > Firmenwebsites und Onlineshops nach Maß für kleine Unternehmen und Selbstständige: Gestaltung, Umsetzung, SEO und Betreuung. Unverbindlich anfragen.
 
-Firmenwebsites und Onlineshops für kleine Unternehmen und Selbstständige, vom ersten Gespräch bis zum Start und zur Betreuung.
+Wir gestalten und bauen Firmenwebsites und Onlineshops für kleine Unternehmen und Selbstständige, vom ersten Gespräch bis zum Start und zur laufenden Betreuung.
 
 Zdroj / source / Quelle: https://webifycz.eu/de/  
 Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https://webifycz.eu/en/index.md) · [DE](https://webifycz.eu/de/index.md)
