@@ -2,7 +2,7 @@
 
 > Custom company websites and online shops for small businesses and sole traders: design, build, SEO and care. See our work and send a no-obligation inquiry.
 
-We design and build company websites and online shops for small businesses and sole traders, from the first call to launch and long-term care.
+Company websites and online shops for small businesses and sole traders, from the first call to launch and care.
 
 Zdroj / source / Quelle: https://webifycz.eu/en/  
 Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https://webifycz.eu/en/index.md) · [DE](https://webifycz.eu/de/index.md)

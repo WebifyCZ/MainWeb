@@ -2,7 +2,7 @@
 
 > Tvorba webových stránek, e-shopů na míru a SEO pro malé firmy a živnostníky. Návrh, vývoj i správa webu. Prohlédněte si realizace, poptávka je nezávazná.
 
-Navrhujeme a stavíme firemní weby a e-shopy pro malé firmy a živnostníky. Od první konzultace po spuštění i dlouhodobou správu.
+Firemní weby a e-shopy pro malé firmy a živnostníky. Od první konzultace po spuštění i správu.
 
 Zdroj / source / Quelle: https://webifycz.eu/  
 Jazyky / languages / Sprachen: [CS](https://webifycz.eu/index.md) · [EN](https://webifycz.eu/en/index.md) · [DE](https://webifycz.eu/de/index.md)
