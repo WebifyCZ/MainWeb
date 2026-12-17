@@ -21,4 +21,4 @@
 - [Zásady ochrany osobních údajů](https://webifycz.eu/ochrana-osobnich-udaju.html) · [Markdown](https://webifycz.eu/ochrana-osobnich-udaju.md)
 - [Zásady cookies](https://webifycz.eu/cookies.html) · [Markdown](https://webifycz.eu/cookies.md)
 
-Mimo mapu: administrace (soukromá), stránka 404.
+Mimo mapu: stránka 404.

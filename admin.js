@@ -7,6 +7,25 @@ const SESSION_KEY = "webify_admin_session";
 const $ = (s, r = document) => r.querySelector(s);
 const STATUS = { new: "Nová", contacted: "Kontaktováno", closed: "Vyřízeno", spam: "Spam" };
 
+// Obsah správy se do stránky vloží až po ověření správce, nepřihlášený ho ve stránce nemá.
+const PANEL_HTML = `
+      <div class="tabs" role="tablist" aria-label="Sekce administrace">
+        <button type="button" role="tab" id="tab-inq" aria-selected="true" aria-controls="inq">Poptávky <span class="count" id="c-inq"></span></button>
+        <button type="button" role="tab" id="tab-rev" aria-selected="false" aria-controls="rev">Recenze <span class="count" id="c-rev"></span></button>
+        <button type="button" class="reload" id="reload">Obnovit</button>
+      </div>
+      <p class="error" id="load-err" role="alert"></p>
+      <div id="inq" role="tabpanel" aria-labelledby="tab-inq">
+        <div class="filters" id="f-inq" role="group" aria-label="Filtr poptávek"></div>
+        <ul class="adm-list" id="l-inq"></ul>
+      </div>
+      <div id="rev" role="tabpanel" aria-labelledby="tab-rev" hidden>
+        <div class="filters" id="f-rev" role="group" aria-label="Filtr recenzí"></div>
+        <ul class="adm-list" id="l-rev"></ul>
+      </div>
+    
+`;
+
 let session = null;
 try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) {}
 let inquiries = [];
@@ -56,10 +75,48 @@ async function api(path, options = {}) {
   return res;
 }
 
-function showLogin() {
+function showLogin(msg) {
   $("#login").hidden = false;
   $("#panel").hidden = true;
+  $("#panel").innerHTML = "";
   $("#logout").hidden = true;
+  inquiries = []; reviews = [];
+  if (msg) $("#login-err").textContent = msg;
+}
+
+// Ověření na serveru: funkce is_admin() v databázi porovná e-mail z tokenu. Bez ní se panel nezobrazí.
+async function isAdmin() {
+  await ensureToken();
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + session.access, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (res.status === 404) throw new Error("missing-fn");
+  if (!res.ok) return false;
+  return (await res.json()) === true;
+}
+
+async function enter() {
+  let ok = false;
+  try {
+    ok = await isAdmin();
+  } catch (ex) {
+    saveSession(null);
+    showLogin(ex.message === "missing-fn"
+      ? "Chybí funkce is_admin v databázi. Spusťte supabase/admin-is-admin.sql."
+      : "Přihlášení se nepovedlo. Zkuste to znovu.");
+    return false;
+  }
+  if (!ok) {
+    saveSession(null);
+    showLogin("Přihlášení se nepovedlo. Zkontrolujte e-mail a heslo.");
+    return false;
+  }
+  mountPanel();
+  showPanel();
+  await loadAll();
+  return true;
 }
 
 function showPanel() {
@@ -77,8 +134,7 @@ $("#login-form").addEventListener("submit", async (e) => {
   try {
     saveSession(await authCall("password", { email: $("#l-email").value.trim(), password: $("#l-pass").value }));
     $("#l-pass").value = "";
-    showPanel();
-    await loadAll();
+    await enter();
   } catch (ex) {
     err.textContent = "Přihlášení se nepovedlo. Zkontrolujte e-mail a heslo.";
   } finally {
@@ -88,7 +144,6 @@ $("#login-form").addEventListener("submit", async (e) => {
 
 $("#logout").addEventListener("click", () => {
   saveSession(null);
-  inquiries = []; reviews = [];
   showLogin();
 });
 
@@ -110,15 +165,17 @@ async function loadAll() {
   }
 }
 
-$("#reload").addEventListener("click", loadAll);
-
-const tabs = { inq: $("#tab-inq"), rev: $("#tab-rev") };
-Object.entries(tabs).forEach(([id, btn]) => btn.addEventListener("click", () => {
-  Object.entries(tabs).forEach(([k, b]) => {
-    b.setAttribute("aria-selected", String(k === id));
-    $("#" + k).hidden = k !== id;
-  });
-}));
+function mountPanel() {
+  $("#panel").innerHTML = PANEL_HTML;
+  $("#reload").addEventListener("click", loadAll);
+  const tabs = { inq: $("#tab-inq"), rev: $("#tab-rev") };
+  Object.entries(tabs).forEach(([id, btn]) => btn.addEventListener("click", () => {
+    Object.entries(tabs).forEach(([k, b]) => {
+      b.setAttribute("aria-selected", String(k === id));
+      $("#" + k).hidden = k !== id;
+    });
+  }));
+}
 
 const fmt = (iso) => new Date(iso).toLocaleString("cs-CZ", { dateStyle: "medium", timeStyle: "short" });
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -241,4 +298,4 @@ function renderReviews() {
   });
 }
 
-if (session) { showPanel(); loadAll(); } else { showLogin(); }
+if (session) { enter(); } else { showLogin(); }

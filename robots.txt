@@ -3,7 +3,6 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
-Disallow: /admin.html
 
 # Search engines and AI assistants may read and cite this site.
 User-agent: GPTBot
